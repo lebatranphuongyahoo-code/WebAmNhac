@@ -1,0 +1,10 @@
+target/
+.idea/
+*.iml
+.vscode/
+.settings/
+.classpath
+.project
+*.log
+# Cau hinh DB rieng tung may (moi nguoi tu tao tu db.local.properties.example)
+src/main/resources/db.local.properties

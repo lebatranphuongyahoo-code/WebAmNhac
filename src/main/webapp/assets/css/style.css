@@ -1,0 +1,22 @@
+/* CSS dung chung - nguoi lam giao dien (TV3) chinh o day. Cac bien mau o :root de doi theme 1 cho. */
+:root { --main:#1db954; --dark:#121212; --panel:#1e1e1e; --text:#f1f1f1; --muted:#a0a0a0; }
+* { box-sizing: border-box; }
+body { margin:0; font-family: "Segoe UI", Arial, sans-serif; background:var(--dark); color:var(--text); }
+a { color:var(--main); text-decoration:none; }
+a:hover { text-decoration:underline; }
+.topbar { display:flex; align-items:center; gap:24px; padding:12px 24px; background:#000; position:sticky; top:0; }
+.topbar .logo { font-size:20px; font-weight:700; }
+.topbar nav { flex:1; display:flex; gap:16px; }
+.topbar .auth { display:flex; gap:12px; align-items:center; font-size:14px; }
+.container { max-width:1100px; margin:24px auto; padding:0 16px; min-height:70vh; }
+.card { background:var(--panel); border-radius:8px; padding:16px; margin:12px 0; }
+.grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:16px; }
+.btn { display:inline-block; padding:8px 16px; border:0; border-radius:20px; background:var(--main); color:#000; cursor:pointer; font-weight:600; }
+.btn-danger { background:#e53935; color:#fff; }
+table { width:100%; border-collapse:collapse; }
+th, td { padding:8px 10px; border-bottom:1px solid #333; text-align:left; }
+input, select, textarea { padding:8px; border-radius:4px; border:1px solid #444; background:#2a2a2a; color:var(--text); }
+.error { color:#ff6b6b; } .success { color:var(--main); }
+.search { display:flex; gap:6px; } .search input { width:220px; }
+.admin-nav { display:flex; gap:16px; padding:8px 0 16px; border-bottom:1px solid #333; margin-bottom:16px; }
+.footer { text-align:center; color:var(--muted); padding:24px; font-size:13px; }

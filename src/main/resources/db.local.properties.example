@@ -1,0 +1,6 @@
+# Copy file nay thanh db.local.properties (cung thu muc) roi sua cho dung may cua ban.
+# File db.local.properties bi .gitignore => khong bi commit, khong gay xung dot.
+# Chi can ghi cac khoa muon ghi de, vi du:
+db.url=jdbc:mysql://localhost:3306/webamnhac?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Ho_Chi_Minh
+db.user=root
+db.password=
