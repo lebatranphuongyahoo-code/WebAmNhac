@@ -1,10 +1,12 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <% request.setAttribute("pageTitle", "Biên tập bài hát"); %>
+<% request.setAttribute("extraCss", "admin.css"); %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ include file="/WEB-INF/views/common/header.jspf" %>
 <%@ include file="/WEB-INF/views/admin/_nav.jspf" %>
 
+<div class="admin-content">
 <div class="section-header"><div><h1>${baiHat.id == 0 ? 'Thêm bài hát' : 'Sửa bài hát'}</h1><p class="muted">Nhập thông tin bài hát và chọn nghệ sĩ, thể loại.</p></div></div>
 <c:forEach var="e" items="${errors}"><p class="alert alert-error" role="alert"><c:out value="${e}"/></p></c:forEach>
 <form class="card" method="post" action="${pageContext.request.contextPath}/admin/baihat/save">
@@ -59,5 +61,6 @@
     <a class="btn btn-secondary" href="${pageContext.request.contextPath}/admin/baihat">Hủy</a>
   </div>
 </form>
+</div>
 
 <%@ include file="/WEB-INF/views/common/footer.jspf" %>

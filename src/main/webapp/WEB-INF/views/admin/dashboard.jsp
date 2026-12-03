@@ -1,6 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<% request.setAttribute("extraCss", "admin.css"); %>
 <%@ include file="/WEB-INF/views/common/header.jspf" %>
 <%@ include file="/WEB-INF/views/admin/_nav.jspf" %>
+<div class="admin-content">
 <div class="section-header"><div><h1>Tổng quan quản trị</h1><p class="muted">Tình hình nội dung âm nhạc trong hệ thống.</p></div></div>
 <div class="stat-grid">
   <div class="stat-card"><div class="stat-label">Bài hát</div><strong class="stat-value"><c:out value="${songs}"/></strong></div>
@@ -25,4 +27,5 @@
     </div>
   </c:otherwise>
 </c:choose>
+</div>
 <%@ include file="/WEB-INF/views/common/footer.jspf" %>

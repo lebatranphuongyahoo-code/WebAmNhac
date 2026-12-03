@@ -18,20 +18,24 @@
     </c:choose>
   </header>
   <div class="song-meta-list">
+    <span>Thông tin bài hát</span>
     <span>Nghệ sĩ: <a href="${pageContext.request.contextPath}/nghesi/detail?id=${baiHat.nghesiId}"><c:out value="${baiHat.tenNgheSi}"/></a></span>
     <span>Album: <c:out value="${empty baiHat.tenAlbum ? 'Chưa cập nhật' : baiHat.tenAlbum}"/></span>
     <span><c:out value="${baiHat.luotNghe}"/> lượt nghe</span>
     <c:if test="${not empty baiHat.namSangTac}"><span>Năm sáng tác: <c:out value="${baiHat.namSangTac}"/></span></c:if>
     <c:if test="${not empty baiHat.thoiLuongText}"><span>Thời lượng: <c:out value="${baiHat.thoiLuongText}"/></span></c:if>
   </div>
-  <c:if test="${not empty baiHat.linkNghe}">
-    <div class="video-wrap"><iframe src="${fn:escapeXml(baiHat.linkNghe)}" title="Nghe ${fn:escapeXml(baiHat.tenBaiHat)} trên YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
-  </c:if>
   <h2>Lời bài hát</h2>
   <c:choose>
     <c:when test="${not empty baiHat.loiBaiHat}"><div class="lyrics-box"><c:out value="${baiHat.loiBaiHat}"/></div></c:when>
     <c:otherwise><p class="empty-state">Chưa có lời bài hát.</p></c:otherwise>
   </c:choose>
+  <c:if test="${not empty baiHat.linkNghe}">
+    <details class="card">
+      <summary>Nghe thêm trên YouTube</summary>
+      <div class="video-wrap"><iframe src="${fn:escapeXml(baiHat.linkNghe)}" title="Nghe ${fn:escapeXml(baiHat.tenBaiHat)} trên YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
+    </details>
+  </c:if>
 </article>
 <p><a href="${pageContext.request.contextPath}/baihat">← Về danh sách bài hát</a></p>
 

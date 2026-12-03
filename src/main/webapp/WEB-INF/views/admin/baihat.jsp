@@ -1,10 +1,12 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <% request.setAttribute("pageTitle", "Quản lý bài hát"); %>
+<% request.setAttribute("extraCss", "admin.css"); %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ include file="/WEB-INF/views/common/header.jspf" %>
 <%@ include file="/WEB-INF/views/admin/_nav.jspf" %>
 
+<div class="admin-content">
 <div class="section-header">
   <div><h1>Quản lý bài hát</h1><p class="muted">Thêm, chỉnh sửa hoặc xóa bài hát trong thư viện.</p></div>
   <a class="btn" href="${pageContext.request.contextPath}/admin/baihat/form">Thêm bài hát</a>
@@ -52,5 +54,6 @@
     <c:if test="${data.page < data.totalPages}"><a class="page-link" href="${pageContext.request.contextPath}/admin/baihat?page=${data.page + 1}">Sau</a></c:if>
   </nav>
 </c:if>
+</div>
 
 <%@ include file="/WEB-INF/views/common/footer.jspf" %>

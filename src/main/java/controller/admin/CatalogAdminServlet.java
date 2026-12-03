@@ -73,7 +73,9 @@ public class CatalogAdminServlet extends HttpServlet {
                     case "nghesi" -> {
                         NgheSi n = id == 0 ? new NgheSi() : artists.findById(id);
                         if (n == null) { res.sendError(404); return; }
-                        n.setTenNgheSi(text(req, "name")); n.setQuocGia(text(req, "country")); n.setTieuSu(text(req, "description"));
+                        n.setTenNgheSi(text(req, "name"));
+                        n.setQuocGia(text(req, "country"));
+                        n.setTieuSu(text(req, "description"));
                         finish(req, res, catalog, n, artists.save(n));
                     }
                     case "album" -> {

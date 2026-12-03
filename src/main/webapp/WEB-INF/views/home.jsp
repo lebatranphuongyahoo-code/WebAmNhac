@@ -15,6 +15,47 @@
   </div>
 </section>
 
+<section aria-labelledby="roles-title">
+  <div class="section-header">
+    <div><h2 id="roles-title">Quyền sử dụng</h2><p class="muted">Khách vẫn xem được nội dung công khai; đăng nhập để lưu yêu thích và quản lý tài khoản.</p></div>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <span class="badge badge-neutral">Khách</span>
+      <h3>Xem và tìm hiểu</h3>
+      <ul>
+        <li>Xem thông tin nghệ sĩ, bài hát và lời bài hát</li>
+        <li>Tìm kiếm, lọc bài hát theo nghệ sĩ và thể loại</li>
+        <li>Chưa thể lưu bài hát yêu thích</li>
+      </ul>
+      <a class="btn btn-secondary" href="${pageContext.request.contextPath}/register">Tạo tài khoản</a>
+    </article>
+    <article class="card">
+      <span class="badge">Thành viên</span>
+      <h3>Lưu nội dung của bạn</h3>
+      <ul>
+        <li>Có toàn bộ quyền xem và tìm kiếm như khách</li>
+        <li>Thêm hoặc bỏ bài hát yêu thích</li>
+        <li>Xem danh sách yêu thích, cập nhật hồ sơ và mật khẩu</li>
+      </ul>
+      <c:choose>
+        <c:when test="${not empty sessionScope.currentUser}"><a class="btn" href="${pageContext.request.contextPath}/user/favorites">Bài hát yêu thích</a></c:when>
+        <c:otherwise><a class="btn" href="${pageContext.request.contextPath}/login">Đăng nhập</a></c:otherwise>
+      </c:choose>
+    </article>
+    <article class="card">
+      <span class="badge">Quản trị viên</span>
+      <h3>Quản lý website</h3>
+      <ul>
+        <li>Thêm, sửa, xóa bài hát, nghệ sĩ, album và thể loại</li>
+        <li>Quản lý tài khoản và quyền truy cập</li>
+        <li>Xem thống kê nội dung</li>
+      </ul>
+      <c:if test="${sessionScope.currentUser.admin}"><a class="btn" href="${pageContext.request.contextPath}/admin/dashboard">Mở trang quản trị</a></c:if>
+    </article>
+  </div>
+</section>
+
 <section aria-labelledby="new-songs-title">
   <div class="section-header">
     <h2 id="new-songs-title">Bài hát mới</h2>

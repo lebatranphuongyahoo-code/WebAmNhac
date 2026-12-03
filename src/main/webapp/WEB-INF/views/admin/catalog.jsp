@@ -1,6 +1,8 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
+<% request.setAttribute("extraCss", "admin.css"); %>
 <%@ include file="/WEB-INF/views/common/header.jspf" %>
 <%@ include file="/WEB-INF/views/admin/_nav.jspf" %>
+<div class="admin-content">
 <h1><c:out value="${pageTitle}"/></h1>
 <c:choose>
   <c:when test="${not empty entry}">
@@ -12,7 +14,11 @@
         <c:when test="${kind == 'nghesi'}">
           <p><label>Tên nghệ sĩ <input name="name" required maxlength="100" value="${fn:escapeXml(entry.tenNgheSi)}"></label></p>
           <p><label>Quốc gia <input name="country" maxlength="50" value="${fn:escapeXml(entry.quocGia)}"></label></p>
-          <p><label>Tiểu sử <textarea name="description" rows="6"><c:out value="${entry.tieuSu}"/></textarea></label></p>
+          <div class="form-group">
+            <label for="artist-bio">Tiểu sử và sự nghiệp</label>
+            <p class="muted">Giới thiệu quê quán, quá trình hoạt động, phong cách âm nhạc và thành tựu. Chỉ nhập thông tin đã xác minh.</p>
+            <textarea id="artist-bio" name="description" rows="8"><c:out value="${entry.tieuSu}"/></textarea>
+          </div>
         </c:when>
         <c:when test="${kind == 'album'}">
           <p><label>Tên album <input name="name" required maxlength="150" value="${fn:escapeXml(entry.tenAlbum)}"></label></p>
@@ -62,4 +68,5 @@
     </c:choose>
   </c:otherwise>
 </c:choose>
+</div>
 <%@ include file="/WEB-INF/views/common/footer.jspf" %>
