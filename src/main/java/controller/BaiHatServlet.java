@@ -13,10 +13,13 @@ public class BaiHatServlet extends HttpServlet {
         try {
             int page = parse(req.getParameter("page"), 1);
             Integer genre = nullableInt(req.getParameter("theloai"));
-            BaiHatBO.Page data = new BaiHatBO().list(page, 10, genre);
+            Integer nghesi = nullableInt(req.getParameter("nghesi"));
+            BaiHatBO.Page data = new BaiHatBO().list(page, 10, genre, nghesi);
             req.setAttribute("data", data);
             req.setAttribute("theloaiId", genre);
+            req.setAttribute("nghesiId", nghesi);
             req.setAttribute("theloais", new LookupBO().allTheLoai());
+            req.setAttribute("ngheSis", new LookupBO().allNgheSi());
             req.getRequestDispatcher("/WEB-INF/views/baihat/list.jsp").forward(req, res);
         } catch (Exception e) { throw new ServletException(e); }
     }

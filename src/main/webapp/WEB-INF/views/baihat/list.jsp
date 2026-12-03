@@ -5,6 +5,12 @@
 <h1>Danh sách bài hát</h1>
 <c:if test="${not empty data}"><p>Tổng: <c:out value="${data.total}"/> bài hát · Trang ${data.page}/${data.totalPages}</p></c:if>
 <form method="get" action="${pageContext.request.contextPath}/baihat">
+  <select name="nghesi">
+    <option value="">Tất cả nghệ sĩ</option>
+    <c:forEach var="n" items="${ngheSis}">
+      <option value="${n.id}" ${n.id == nghesiId ? 'selected' : ''}><c:out value="${n.tenNgheSi}"/></option>
+    </c:forEach>
+  </select>
   <select name="theloai">
     <option value="">Tất cả thể loại</option>
     <c:forEach var="t" items="${theloais}">
@@ -28,8 +34,8 @@
   </c:otherwise>
 </c:choose>
 <nav>
-  <c:if test="${data.page > 1}"><a class="btn" href="${pageContext.request.contextPath}/baihat?page=${data.page-1}&theloai=${theloaiId}">Trước</a></c:if>
-  <c:forEach begin="1" end="${data.totalPages}" var="p"><a href="${pageContext.request.contextPath}/baihat?page=${p}&theloai=${theloaiId}">${p}</a> </c:forEach>
-  <c:if test="${data.page < data.totalPages}"><a class="btn" href="${pageContext.request.contextPath}/baihat?page=${data.page+1}&theloai=${theloaiId}">Sau</a></c:if>
+  <c:if test="${data.page > 1}"><a class="btn" href="${pageContext.request.contextPath}/baihat?page=${data.page-1}&amp;nghesi=${nghesiId}&amp;theloai=${theloaiId}">Trước</a></c:if>
+  <c:forEach begin="1" end="${data.totalPages}" var="p"><a href="${pageContext.request.contextPath}/baihat?page=${p}&amp;nghesi=${nghesiId}&amp;theloai=${theloaiId}">${p}</a> </c:forEach>
+  <c:if test="${data.page < data.totalPages}"><a class="btn" href="${pageContext.request.contextPath}/baihat?page=${data.page+1}&amp;nghesi=${nghesiId}&amp;theloai=${theloaiId}">Sau</a></c:if>
 </nav>
 <%@ include file="/WEB-INF/views/common/footer.jspf" %>

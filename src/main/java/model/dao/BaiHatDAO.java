@@ -34,13 +34,26 @@ public class BaiHatDAO {
     }
 
     public List<BaiHat> list(int page, int pageSize, Integer theloaiId) throws SQLException {
+        return list(page, pageSize, theloaiId, null);
+    }
+
+    public List<BaiHat> list(int page, int pageSize, Integer theloaiId, Integer nghesiId) throws SQLException {
         List<BaiHat> out = new ArrayList<>();
-        String sql = "SELECT b.*, n.ten_nghesi, a.ten_album, t.ten_theloai" + JOIN
-                + (theloaiId == null ? "" : " WHERE b.theloai_id=?")
+        StringBuilder where = new StringBuilder();
+        List<Integer> params = new ArrayList<>();
+        if (theloaiId != null) {
+            where.append(" WHERE b.theloai_id=?");
+            params.add(theloaiId);
+        }
+        if (nghesiId != null) {
+            where.append(where.length() == 0 ? " WHERE " : " AND ").append("b.nghesi_id=?");
+            params.add(nghesiId);
+        }
+        String sql = "SELECT b.*, n.ten_nghesi, a.ten_album, t.ten_theloai" + JOIN + where
                 + " ORDER BY b.id DESC LIMIT ? OFFSET ?";
         try (Connection c = DBConnect.getConnection(); PreparedStatement p = c.prepareStatement(sql)) {
             int i = 1;
-            if (theloaiId != null) p.setInt(i++, theloaiId);
+            for (Integer v : params) p.setInt(i++, v);
             p.setInt(i++, pageSize);
             p.setInt(i, Math.max(0, (page - 1) * pageSize));
             try (ResultSet r = p.executeQuery()) {
@@ -50,10 +63,23 @@ public class BaiHatDAO {
         return out;
     }
 
-    public int count(Integer theloaiId) throws SQLException {
-        String sql = "SELECT COUNT(*)" + JOIN + (theloaiId == null ? "" : " WHERE b.theloai_id=?");
-        try (Connection c = DBConnect.getConnection(); PreparedStatement p = c.prepareStatement(sql)) {
-            if (theloaiId != null) p.setInt(1, theloaiId);
+    public int count(Integer theloaiId) throws SQLException { return count(theloaiId, null); }
+
+    public int count(Integer theloaiId, Integer nghesiId) throws SQLException {
+        StringBuilder where = new StringBuilder();
+        List<Integer> params = new ArrayList<>();
+        if (theloaiId != null) {
+            where.append(" WHERE b.theloai_id=?");
+            params.add(theloaiId);
+        }
+        if (nghesiId != null) {
+            where.append(where.length() == 0 ? " WHERE " : " AND ").append("b.nghesi_id=?");
+            params.add(nghesiId);
+        }
+        try (Connection c = DBConnect.getConnection();
+             PreparedStatement p = c.prepareStatement("SELECT COUNT(*)" + JOIN + where)) {
+            int i = 1;
+            for (Integer v : params) p.setInt(i++, v);
             try (ResultSet r = p.executeQuery()) {
                 r.next();
                 return r.getInt(1);
