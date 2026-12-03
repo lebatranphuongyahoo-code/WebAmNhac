@@ -1,7 +1,7 @@
 <%@ page pageEncoding="UTF-8" %>
 <c:set var="adminPath" value="${requestScope['jakarta.servlet.forward.servlet_path']}"/>
 <aside class="admin-sidebar" aria-label="Khu vực quản trị">
-  <div class="admin-brand"><svg class="icon" aria-hidden="true"><use href="${icons}#music"/></svg><span>WebAmNhac<small>Quản trị</small></span></div>
+  <div class="admin-brand"><svg class="icon" aria-hidden="true"><use href="${icons}#music"/></svg><span><c:out value="${siteName}"/><small>Quản trị</small></span></div>
   <button class="admin-menu-toggle btn btn-secondary" type="button" aria-expanded="false" aria-controls="admin-navigation" hidden><svg class="icon" aria-hidden="true"><use href="${icons}#menu"/></svg> Menu</button>
   <div class="admin-navigation" id="admin-navigation">
     <nav aria-label="Chức năng quản trị">

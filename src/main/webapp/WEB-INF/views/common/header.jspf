@@ -3,7 +3,7 @@
 <body class="public-site">
 <header class="site-header">
   <div class="site-header-inner">
-    <a class="site-brand" href="${ctx}/home"><svg class="icon" aria-hidden="true"><use href="${icons}#music"/></svg> WebAmNhac</a>
+    <a class="site-brand" href="${ctx}/home"><svg class="icon" aria-hidden="true"><use href="${icons}#music"/></svg> <c:out value="${siteName}"/></a>
     <nav class="site-nav" aria-label="Khám phá âm nhạc">
       <a href="${ctx}/baihat"><svg class="icon" aria-hidden="true"><use href="${icons}#disc"/></svg> Bài hát</a>
       <a href="${ctx}/nghesi"><svg class="icon" aria-hidden="true"><use href="${icons}#mic"/></svg> Nghệ sĩ</a>

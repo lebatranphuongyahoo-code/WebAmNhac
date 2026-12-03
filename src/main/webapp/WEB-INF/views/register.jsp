@@ -8,7 +8,7 @@
   <div class="auth-card">
     <header class="auth-header">
       <span class="badge">Tạo tài khoản miễn phí</span>
-      <h1 id="auth-title">Tham gia WebAmNhac</h1>
+      <h1 id="auth-title">Tham gia <c:out value="${siteName}"/></h1>
       <p>Lưu lại những bài hát bạn muốn nghe thêm lần nữa.</p>
     </header>
     <c:if test="${not empty error}"><p class="alert alert-error" role="alert"><c:out value="${error}"/></p></c:if>
