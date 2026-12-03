@@ -137,12 +137,18 @@ public class BaiHatDAO {
     public List<BaiHat> search(String keyword) throws SQLException {
         List<BaiHat> out = new ArrayList<>();
         String sql = "SELECT b.*, n.ten_nghesi, a.ten_album, t.ten_theloai" + JOIN
-                + " WHERE b.ten_baihat LIKE ? OR n.ten_nghesi LIKE ? OR t.ten_theloai LIKE ? ORDER BY b.id DESC";
+                + " WHERE b.ten_baihat LIKE ? ESCAPE '!' OR n.ten_nghesi LIKE ? ESCAPE '!'"
+                + " OR t.ten_theloai LIKE ? ESCAPE '!' ORDER BY b.id DESC";
         try (Connection c = DBConnect.getConnection(); PreparedStatement p = c.prepareStatement(sql)) {
-            String q = "%" + keyword + "%";
+            String q = "%" + escapeLike(keyword) + "%";
             p.setString(1, q); p.setString(2, q); p.setString(3, q);
             try (ResultSet r = p.executeQuery()) { while (r.next()) out.add(map(r)); }
         }
         return out;
+    }
+
+    /** Nguoi dung gõ '%' hoac '_' van duoc tim theo nghia chu chu, khong bi coi la wildcard. */
+    private String escapeLike(String s) {
+        return s.replace("!", "!!").replace("%", "!%").replace("_", "!_");
     }
 }

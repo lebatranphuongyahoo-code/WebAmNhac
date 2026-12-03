@@ -2,6 +2,7 @@ package model.bo;
 
 import model.bean.BaiHat;
 import model.dao.BaiHatDAO;
+import java.sql.SQLException;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
@@ -36,7 +37,15 @@ public class BaiHatBO {
     public boolean isFavorite(int userId, int id) throws Exception { return dao.isFavorite(userId, id); }
     public int insert(BaiHat b) throws Exception { return dao.insert(b); }
     public boolean update(BaiHat b) throws Exception { return dao.update(b); }
-    public boolean delete(int id) throws Exception { return dao.delete(id); }
+    /** Tra null neu xoa thanh cong; nguoc lai tra thong bao loi bang tieng Viet cho nguoi dung. */
+    public String delete(int id) {
+        try {
+            if (id <= 0) return "Mã bài hát không hợp lệ.";
+            return dao.delete(id) ? null : "Không tìm thấy bài hát để xóa.";
+        } catch (SQLException e) {
+            return "Không xóa được bài hát vì còn dữ liệu liên quan.";
+        }
+    }
 
     public List<String> validate(BaiHat b) {
         List<String> e = new ArrayList<>();
