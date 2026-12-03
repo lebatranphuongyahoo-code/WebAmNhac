@@ -22,7 +22,7 @@
         </c:when>
         <c:when test="${kind == 'album'}">
           <p><label>Tên album <input name="name" required maxlength="150" value="${fn:escapeXml(entry.tenAlbum)}"></label></p>
-          <p><label>Nghệ sĩ <select name="artistId" required>
+          <p><label>Nghệ sĩ <select class="music-select" name="artistId" required>
             <option value="">Chọn nghệ sĩ</option>
             <c:forEach var="artist" items="${artists}"><option value="${artist.id}" ${artist.id == entry.nghesiId ? 'selected' : ''}><c:out value="${artist.tenNgheSi}"/></option></c:forEach>
           </select></label></p>

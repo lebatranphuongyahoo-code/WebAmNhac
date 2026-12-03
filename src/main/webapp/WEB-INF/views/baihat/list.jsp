@@ -8,18 +8,23 @@
   <div><h1>Danh sách bài hát</h1><p class="muted">Lọc theo nghệ sĩ hoặc thể loại, hoặc tìm nhanh từ thanh tìm kiếm.</p></div>
 </div>
 <c:if test="${not empty data}"><p class="muted">Tổng cộng ${data.total} bài hát · Trang ${data.page}/${data.totalPages}</p></c:if>
-<form class="filter-bar" method="get" action="${pageContext.request.contextPath}/baihat">
-  <label for="artist">Nghệ sĩ</label>
-  <select id="artist" name="nghesi">
-    <option value="">Tất cả nghệ sĩ</option>
-    <c:forEach var="n" items="${ngheSis}"><option value="${n.id}" ${n.id == nghesiId ? 'selected' : ''}><c:out value="${n.tenNgheSi}"/></option></c:forEach>
-  </select>
-  <label for="genre">Thể loại</label>
-  <select id="genre" name="theloai">
-    <option value="">Tất cả thể loại</option>
-    <c:forEach var="t" items="${theloais}"><option value="${t.id}" ${t.id == theloaiId ? 'selected' : ''}><c:out value="${t.tenTheLoai}"/></option></c:forEach>
-  </select>
-  <button class="btn" type="submit">Lọc bài hát</button>
+<form class="song-filters" method="get" action="${ctx}/baihat" aria-label="Bộ lọc bài hát">
+  <div class="song-filter">
+    <label for="artist">Nghệ sĩ</label>
+    <select class="music-select" id="artist" name="nghesi">
+      <option value="">Tất cả nghệ sĩ</option>
+      <c:forEach var="n" items="${ngheSis}"><option value="${n.id}" ${n.id == nghesiId ? 'selected' : ''}><c:out value="${n.tenNgheSi}"/></option></c:forEach>
+    </select>
+  </div>
+  <div class="song-filter">
+    <label for="genre">Thể loại</label>
+    <select class="music-select" id="genre" name="theloai">
+      <option value="">Tất cả thể loại</option>
+      <c:forEach var="t" items="${theloais}"><option value="${t.id}" ${t.id == theloaiId ? 'selected' : ''}><c:out value="${t.tenTheLoai}"/></option></c:forEach>
+    </select>
+  </div>
+  <button class="btn" type="submit"><svg class="icon" aria-hidden="true"><use href="${icons}#search"/></svg> Lọc bài hát</button>
+  <c:if test="${not empty nghesiId or not empty theloaiId}"><a class="clear-filters" href="${ctx}/baihat">Xóa bộ lọc</a></c:if>
 </form>
 <c:choose>
   <c:when test="${empty data.items}"><p class="empty-state">Chưa có bài hát phù hợp với bộ lọc này.</p></c:when>

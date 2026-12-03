@@ -70,6 +70,56 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .site-account-menu a:hover { background: var(--surface-soft); }
 .is-saved .icon { fill: currentColor; }
 
+.music-select,
+.inline-form .music-select {
+  appearance: none;
+  min-height: 48px;
+  max-width: 100%;
+  padding: 10px 40px 10px 14px;
+  background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23006876' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 8 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 12px center / 18px;
+  border-radius: 12px;
+  color: var(--text);
+  cursor: pointer;
+}
+.inline-form .music-select { min-height: 42px; }
+.music-select:not(:disabled):hover { border-color: var(--main); }
+.music-select:focus-visible { box-shadow: none; }
+.music-select:disabled { background-color: var(--surface-soft); cursor: default; }
+
+/* Trinh duyet ho tro co the ve ca danh sach. Trinh duyet khac dung picker goc. */
+@supports (appearance: base-select) and selector(select::picker(select)) {
+  .music-select, .music-select::picker(select) { appearance: base-select; }
+  .music-select, .inline-form .music-select { background-image: none; padding-inline-end: 14px; }
+  .music-select::picker-icon { color: var(--main); }
+  .music-select::picker(select) {
+    margin-block: 6px;
+    max-height: 19rem;
+    padding: 5px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    box-shadow: var(--shadow-md);
+  }
+  .music-select option { min-height: 42px; padding: 8px 12px; border-radius: 8px; }
+  .music-select option:hover, .music-select option:focus { background: var(--surface-soft); }
+  .music-select option:checked { background: var(--main-soft); color: var(--main); }
+}
+
+.song-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 12px;
+  padding: 14px;
+  margin: 0 0 20px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+}
+.song-filter { display: grid; flex: 1 1 180px; gap: 5px; min-width: 0; }
+.song-filter label { padding-inline: 4px; color: var(--muted); font-size: .82rem; font-weight: 700; }
+.song-filters .music-select, .song-filters .btn { min-height: 48px; border-radius: 999px; }
+.song-filters .clear-filters { align-self: center; padding: 8px 4px; font-size: .875rem; }
+
 .music-intro { padding: 18px 0 6px; }
 .music-intro h1 { font-size: 1.75rem; margin-bottom: 8px; }
 .music-intro p, .music-card-link p, .track-list small { color: var(--muted); }
@@ -103,4 +153,5 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
   .site-search { grid-row: 3; }
   .music-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .music-section + .music-section { margin-top: 32px; }
+  .song-filter { flex-basis: 100%; }
 }

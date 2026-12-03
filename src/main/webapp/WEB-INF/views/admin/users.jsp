@@ -31,7 +31,7 @@
                 <form class="inline-form" method="post" action="${pageContext.request.contextPath}/admin/users/role">
                   <%@ include file="/WEB-INF/views/common/csrf.jspf" %>
                   <input type="hidden" name="id" value="${u.id}">
-                  <select name="role" aria-label="Quyền của ${fn:escapeXml(u.username)}">
+                  <select class="music-select" name="role" aria-label="Quyền của ${fn:escapeXml(u.username)}">
                     <option value="2" ${u.role == 2 ? 'selected' : ''}>Người dùng</option>
                     <option value="1" ${u.role == 1 ? 'selected' : ''}>Quản trị</option>
                   </select>

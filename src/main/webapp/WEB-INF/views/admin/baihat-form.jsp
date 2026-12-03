@@ -18,23 +18,23 @@
   <div class="form-row-2">
     <div class="form-group">
       <label for="artist">Nghệ sĩ</label>
-      <select id="artist" name="nghesiId" required>
+      <select class="music-select" id="artist" name="nghesiId" required>
         <option value="">Chọn nghệ sĩ</option>
         <c:forEach var="n" items="${ngheSis}"><option value="${n.id}" ${n.id == baiHat.nghesiId ? 'selected' : ''}><c:out value="${n.tenNgheSi}"/></option></c:forEach>
       </select>
     </div>
     <div class="form-group">
       <label for="album">Album</label>
-      <select id="album" name="albumId">
+      <select class="music-select" id="album" name="albumId">
         <option value="">Không thuộc album</option>
-        <c:forEach var="a" items="${albums}"><option value="${a.id}" ${a.id == baiHat.albumId ? 'selected' : ''}><c:out value="${a.tenAlbum}"/></option></c:forEach>
+        <c:forEach var="a" items="${albums}"><option value="${a.id}" ${a.id == baiHat.albumId ? 'selected' : ''}><c:out value="${a.tenAlbum}"/> · <c:out value="${a.tenNgheSi}"/></option></c:forEach>
       </select>
     </div>
   </div>
   <div class="form-row-2">
     <div class="form-group">
       <label for="genre">Thể loại</label>
-      <select id="genre" name="theloaiId" required>
+      <select class="music-select" id="genre" name="theloaiId" required>
         <option value="">Chọn thể loại</option>
         <c:forEach var="t" items="${theloais}"><option value="${t.id}" ${t.id == baiHat.theloaiId ? 'selected' : ''}><c:out value="${t.tenTheLoai}"/></option></c:forEach>
       </select>
