@@ -1,6 +1,6 @@
 package model.bean;
 
-import java.sql.Timestamp;
+import java.time.LocalDateTime;
 
 /**
  * Bean: bai hat (bang trung tam). DUNG CHUNG ca 3 thanh vien - KHONG tu y sua.
@@ -18,7 +18,7 @@ public class BaiHat {
     private String loiBaiHat;
     private String linkNghe;         // link YouTube embed
     private int luotNghe;
-    private Timestamp createdAt;
+    private LocalDateTime createdAt;
 
     // cot JOIN
     private String tenNgheSi;
@@ -47,8 +47,8 @@ public class BaiHat {
     public void setLinkNghe(String linkNghe) { this.linkNghe = linkNghe; }
     public int getLuotNghe() { return luotNghe; }
     public void setLuotNghe(int luotNghe) { this.luotNghe = luotNghe; }
-    public Timestamp getCreatedAt() { return createdAt; }
-    public void setCreatedAt(Timestamp createdAt) { this.createdAt = createdAt; }
+    public LocalDateTime getCreatedAt() { return createdAt; }
+    public void setCreatedAt(LocalDateTime createdAt) { this.createdAt = createdAt; }
     public String getTenNgheSi() { return tenNgheSi; }
     public void setTenNgheSi(String tenNgheSi) { this.tenNgheSi = tenNgheSi; }
     public String getTenAlbum() { return tenAlbum; }

@@ -19,7 +19,6 @@
             <c:when test="${not empty n.tieuSu}"><p class="artist-card-bio"><c:out value="${n.tieuSu}"/></p></c:when>
             <c:otherwise><p class="artist-card-bio muted">Tiểu sử đang được cập nhật.</p></c:otherwise>
           </c:choose>
-          <a class="artist-card-link" href="${pageContext.request.contextPath}/nghesi/detail?id=${n.id}">Xem hồ sơ nghệ sĩ <span aria-hidden="true">→</span></a>
         </article>
       </c:forEach>
     </div>

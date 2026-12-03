@@ -4,9 +4,12 @@
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ include file="/WEB-INF/views/common/header.jspf" %>
 
-<c:if test="${not empty error}"><p class="alert alert-error" role="alert"><c:out value="${error}"/></p></c:if>
-<div class="section-header"><div><h1>Kết quả tìm kiếm</h1><p class="muted">Từ khóa: <strong><c:out value="${q}"/></strong></p></div></div>
-<c:if test="${empty baiHats and empty ngheSis}"><p class="empty-state">Không tìm thấy kết quả phù hợp. Hãy thử từ khóa khác.</p></c:if>
+<div class="section-header"><div><h1>Tìm kiếm</h1><c:if test="${not empty fn:trim(q)}"><p class="muted">Kết quả cho <strong><c:out value="${q}"/></strong></p></c:if></div></div>
+<c:choose>
+  <c:when test="${not empty error}"><p class="alert alert-error" role="alert"><c:out value="${error}"/></p></c:when>
+  <c:when test="${empty fn:trim(q)}"><p class="empty-state">Nhập tên bài hát, nghệ sĩ hoặc thể loại để tìm kiếm.</p></c:when>
+  <c:when test="${empty baiHats and empty ngheSis}"><p class="empty-state">Không tìm thấy kết quả phù hợp. Hãy thử từ khóa khác.</p></c:when>
+</c:choose>
 <c:if test="${not empty baiHats}">
   <section aria-labelledby="song-results-title">
     <div class="section-header"><h2 id="song-results-title">Bài hát</h2></div>

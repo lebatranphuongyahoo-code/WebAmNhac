@@ -1,13 +1,21 @@
-<%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
-<%-- Menu con cua khu quan tri. Moi JSP admin: include ngay SAU header.jspf. --%>
+<%@ page pageEncoding="UTF-8" %>
+<c:set var="adminPath" value="${requestScope['jakarta.servlet.forward.servlet_path']}"/>
 <aside class="admin-sidebar" aria-label="Khu vực quản trị">
-  <p class="admin-sidebar-title">Quản trị</p>
-  <nav class="admin-nav" aria-label="Chức năng quản trị">
-    <a class="${pageContext.request.servletPath == '/admin/dashboard' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/dashboard">Tổng quan</a>
-    <a class="${pageContext.request.servletPath == '/admin/baihat' or pageContext.request.servletPath == '/admin/baihat/form' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/baihat">Bài hát</a>
-    <a class="${pageContext.request.servletPath == '/admin/nghesi' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/nghesi">Nghệ sĩ</a>
-    <a class="${pageContext.request.servletPath == '/admin/album' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/album">Album</a>
-    <a class="${pageContext.request.servletPath == '/admin/theloai' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/theloai">Thể loại</a>
-    <a class="${pageContext.request.servletPath == '/admin/users' ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/users">Người dùng</a>
-  </nav>
+  <div class="admin-brand"><svg class="icon" aria-hidden="true"><use href="${icons}#music"/></svg><span>WebAmNhac<small>Quản trị</small></span></div>
+  <button class="admin-menu-toggle btn btn-secondary" type="button" aria-expanded="false" aria-controls="admin-navigation" hidden><svg class="icon" aria-hidden="true"><use href="${icons}#menu"/></svg> Menu</button>
+  <div class="admin-navigation" id="admin-navigation">
+    <nav aria-label="Chức năng quản trị">
+      <c:set var="labels" value="${['Tổng quan','Bài hát','Nghệ sĩ','Album','Thể loại','Người dùng']}"/>
+      <c:set var="symbols" value="${['grid','music','mic','disc','tag','user']}"/>
+      <c:forEach var="item" items="${['dashboard','baihat','nghesi','album','theloai','users']}" varStatus="row">
+        <c:set var="itemPath" value="/admin/${item}"/>
+        <c:set var="selected" value="${adminPath eq itemPath or fn:startsWith(adminPath, itemPath.concat('/'))}"/>
+        <a href="${ctx}${itemPath}" aria-current="${selected ? 'true' : 'false'}"><svg class="icon" aria-hidden="true"><use href="${icons}#${symbols[row.index]}"/></svg><c:out value="${labels[row.index]}"/></a>
+      </c:forEach>
+    </nav>
+    <nav class="admin-utilities" aria-label="Tác vụ tài khoản">
+      <a href="${ctx}/home"><svg class="icon" aria-hidden="true"><use href="${icons}#arrow"/></svg> Xem website</a>
+      <a href="${ctx}/logout"><svg class="icon" aria-hidden="true"><use href="${icons}#logout"/></svg> Đăng xuất</a>
+    </nav>
+  </div>
 </aside>

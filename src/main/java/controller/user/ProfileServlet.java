@@ -36,6 +36,9 @@ public class ProfileServlet extends HttpServlet {
                         req.getParameter("newPassword"), req.getParameter("confirmPassword"));
                 if (error == null) req.getSession().setAttribute("success", "Đã đổi mật khẩu.");
                 else req.setAttribute("error", error);
+            } else {
+                res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Thao tác hồ sơ không hợp lệ.");
+                return;
             }
         } catch (Exception e) {
             req.setAttribute("error", "Không thể cập nhật lúc này.");

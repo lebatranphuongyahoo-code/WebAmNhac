@@ -12,6 +12,7 @@ import model.bo.LookupBO;
 import java.io.IOException;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 
 @WebServlet(urlPatterns = {"/admin/baihat", "/admin/baihat/form", "/admin/baihat/save", "/admin/baihat/delete"})
@@ -20,6 +21,11 @@ public class BaiHatAdminServlet extends HttpServlet {
 
     @Override
     protected void doGet(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+        if (!req.getServletPath().equals("/admin/baihat") && !req.getServletPath().equals("/admin/baihat/form")) {
+            res.setHeader("Allow", "POST");
+            res.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
+            return;
+        }
         try {
             if (req.getServletPath().endsWith("/form")) {
                 Integer id = parseId(req.getParameter("id"));
@@ -56,6 +62,11 @@ public class BaiHatAdminServlet extends HttpServlet {
 
     @Override
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws ServletException, IOException {
+        if (!req.getServletPath().equals("/admin/baihat/save") && !req.getServletPath().equals("/admin/baihat/delete")) {
+            res.setHeader("Allow", "GET, HEAD");
+            res.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
+            return;
+        }
         try {
             if (req.getServletPath().endsWith("/delete")) {
                 Integer id = parseId(req.getParameter("id"));
@@ -71,14 +82,16 @@ public class BaiHatAdminServlet extends HttpServlet {
                 return;
             }
 
-            Integer id = parseId(req.getParameter("id"));
+            String rawId = req.getParameter("id");
+            Integer id = rawId == null || rawId.isBlank() ? null : parseId(rawId);
             if (id == null) {
                 res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Mã bài hát không hợp lệ.");
                 return;
             }
-            BaiHat song = read(req);
+            List<String> errors = new ArrayList<>();
+            BaiHat song = read(req, errors);
             song.setId(id);
-            List<String> errors = bo.validate(song);
+            errors.addAll(bo.validate(song));
             if (!errors.isEmpty()) {
                 showFormWithErrors(req, res, song, errors);
                 return;
@@ -109,14 +122,14 @@ public class BaiHatAdminServlet extends HttpServlet {
                 + URLEncoder.encode(message, StandardCharsets.UTF_8));
     }
 
-    private BaiHat read(HttpServletRequest req) {
+    private BaiHat read(HttpServletRequest req, List<String> errors) {
         BaiHat song = new BaiHat();
         song.setTenBaiHat(req.getParameter("tenBaiHat"));
         song.setNghesiId(parse(req.getParameter("nghesiId"), 0));
         song.setTheloaiId(parse(req.getParameter("theloaiId"), 0));
-        song.setAlbumId(nullable(req.getParameter("albumId")));
-        song.setNamSangTac(nullable(req.getParameter("namSangTac")));
-        song.setThoiLuong(nullable(req.getParameter("thoiLuong")));
+        song.setAlbumId(nullable(req.getParameter("albumId"), "Album", errors));
+        song.setNamSangTac(nullable(req.getParameter("namSangTac"), "Năm sáng tác", errors));
+        song.setThoiLuong(nullable(req.getParameter("thoiLuong"), "Thời lượng", errors));
         song.setLoiBaiHat(req.getParameter("loiBaiHat"));
         song.setLinkNghe(req.getParameter("linkNghe"));
         return song;
@@ -138,15 +151,20 @@ public class BaiHatAdminServlet extends HttpServlet {
         if (value == null || value.isBlank()) return 0;
         try {
             int id = Integer.parseInt(value);
-            return id > 0 ? id : null;
+            return id >= 0 ? id : null;
         } catch (NumberFormatException e) {
             return null;
         }
     }
 
-    private Integer nullable(String value) {
-        try { return value == null || value.isBlank() ? null : Integer.valueOf(value); }
-        catch (Exception e) { return null; }
+    private Integer nullable(String value, String field, List<String> errors) {
+        if (value == null || value.isBlank()) return null;
+        try {
+            return Integer.valueOf(value.trim());
+        } catch (NumberFormatException e) {
+            errors.add(field + " phải là số nguyên hợp lệ.");
+            return null;
+        }
     }
 
     private String trimToNull(String value) {

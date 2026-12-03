@@ -3,8 +3,7 @@
 <% request.setAttribute("extraCss", "admin.css"); %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-<%@ include file="/WEB-INF/views/common/header.jspf" %>
-<%@ include file="/WEB-INF/views/admin/_nav.jspf" %>
+<%@ include file="/WEB-INF/views/admin/_layout-start.jspf" %>
 
 <div class="admin-content">
 <h1>Quản lý người dùng</h1>
@@ -26,23 +25,27 @@
               <td><c:out value="${u.email}"/></td>
               <td><c:out value="${u.fullname}"/></td>
               <td>
+                <c:choose>
+                  <c:when test="${u.id == sessionScope.currentUser.id}"><span>Quản trị · Bạn</span></c:when>
+                  <c:otherwise>
                 <form class="inline-form" method="post" action="${pageContext.request.contextPath}/admin/users/role">
+                  <%@ include file="/WEB-INF/views/common/csrf.jspf" %>
                   <input type="hidden" name="id" value="${u.id}">
                   <select name="role" aria-label="Quyền của ${fn:escapeXml(u.username)}">
                     <option value="2" ${u.role == 2 ? 'selected' : ''}>Người dùng</option>
                     <option value="1" ${u.role == 1 ? 'selected' : ''}>Quản trị</option>
                   </select>
-                  <c:choose>
-                    <c:when test="${u.id == sessionScope.currentUser.id}"><button class="btn btn-sm" type="button" disabled title="Bạn không thể tự thay đổi quyền của mình">Tài khoản hiện tại</button></c:when>
-                    <c:otherwise><button class="btn btn-sm" type="submit">Lưu</button></c:otherwise>
-                  </c:choose>
+                  <button class="btn btn-sm" type="submit">Lưu</button>
                 </form>
+                  </c:otherwise>
+                </c:choose>
               </td>
               <td>
                 <c:choose>
                   <c:when test="${u.id == sessionScope.currentUser.id}"><span class="muted">Không thể tự xóa</span></c:when>
                   <c:otherwise>
                     <form method="post" action="${pageContext.request.contextPath}/admin/users/delete" onsubmit="return confirm('Xóa tài khoản này?')">
+                      <%@ include file="/WEB-INF/views/common/csrf.jspf" %>
                       <input type="hidden" name="id" value="${u.id}">
                       <button class="btn btn-danger btn-sm" type="submit">Xóa</button>
                     </form>
@@ -58,4 +61,4 @@
 </c:choose>
 </div>
 
-<%@ include file="/WEB-INF/views/common/footer.jspf" %>
+<%@ include file="/WEB-INF/views/admin/_layout-end.jspf" %>

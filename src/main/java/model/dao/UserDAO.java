@@ -104,22 +104,22 @@ public class UserDAO {
         }
     }
 
-    public void updateRole(int id, int role) throws SQLException {
+    public boolean updateRole(int id, int role) throws SQLException {
         String sql = "UPDATE user SET role = ? WHERE id = ?";
         try (Connection con = DBConnect.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, role);
             ps.setInt(2, id);
-            ps.executeUpdate();
+            return ps.executeUpdate() > 0;
         }
     }
 
-    public void delete(int id) throws SQLException {
+    public boolean delete(int id) throws SQLException {
         String sql = "DELETE FROM user WHERE id = ?";
         try (Connection con = DBConnect.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setInt(1, id);
-            ps.executeUpdate();
+            return ps.executeUpdate() > 0;
         }
     }
 

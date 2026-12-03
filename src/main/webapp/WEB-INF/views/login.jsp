@@ -14,6 +14,8 @@
     <c:if test="${not empty error}"><p class="alert alert-error" role="alert"><c:out value="${error}"/></p></c:if>
     <c:if test="${param.registered == '1'}"><p class="alert alert-success" role="status">Đăng ký thành công, hãy đăng nhập.</p></c:if>
     <form method="post" action="${pageContext.request.contextPath}/login">
+      <%@ include file="/WEB-INF/views/common/csrf.jspf" %>
+      <input type="hidden" name="song" value="${fn:escapeXml(param.song)}">
       <div class="form-group">
         <label for="username">Tên đăng nhập</label>
         <input id="username" name="username" autocomplete="username" required value="${fn:escapeXml(param.username)}">

@@ -23,5 +23,23 @@ public class NgheSiDAO {
     public int countBaiHat(int id)throws SQLException{return count("SELECT COUNT(*) FROM baihat WHERE nghesi_id=?",id);}
     private int count(String q,int id)throws SQLException{try(Connection c=DBConnect.getConnection();PreparedStatement p=c.prepareStatement(q)){p.setInt(1,id);try(ResultSet r=p.executeQuery()){r.next();return r.getInt(1);}}}
     public List<BaiHat> listBaiHatByNgheSi(int id)throws SQLException{List<BaiHat>x=new ArrayList<>();String q="SELECT b.*,t.ten_theloai FROM baihat b JOIN theloai t ON t.id=b.theloai_id WHERE b.nghesi_id=? ORDER BY b.ten_baihat";try(Connection c=DBConnect.getConnection();PreparedStatement p=c.prepareStatement(q)){p.setInt(1,id);try(ResultSet r=p.executeQuery()){while(r.next()){BaiHat b=new BaiHat();b.setId(r.getInt("id"));b.setTenBaiHat(r.getString("ten_baihat"));b.setTheloaiId(r.getInt("theloai_id"));b.setTenTheLoai(r.getString("ten_theloai"));b.setLinkNghe(r.getString("link_nghe"));x.add(b);}}}return x;}
-    public List<Album> listAlbumByNgheSi(int id)throws SQLException{List<Album>x=new ArrayList<>();String q="SELECT * FROM album WHERE nghesi_id=? ORDER BY ten_album";try(Connection c=DBConnect.getConnection();PreparedStatement p=c.prepareStatement(q)){p.setInt(1,id);try(ResultSet r=p.executeQuery()){while(r.next()){Album a=new Album();a.setId(r.getInt("id"));a.setTenAlbum(r.getString("ten_album"));a.setNghesiId(id);a.setAnhBia(r.getString("anh_bia"));x.add(a);}}}return x;}
+    public List<Album> listAlbumByNgheSi(int id) throws SQLException {
+        List<Album> albums = new ArrayList<>();
+        String sql = "SELECT id, ten_album, nam_phat_hanh, anh_bia FROM album WHERE nghesi_id=? ORDER BY ten_album";
+        try (Connection con = DBConnect.getConnection(); PreparedStatement stmt = con.prepareStatement(sql)) {
+            stmt.setInt(1, id);
+            try (ResultSet rows = stmt.executeQuery()) {
+                while (rows.next()) {
+                    Album album = new Album();
+                    album.setId(rows.getInt("id"));
+                    album.setTenAlbum(rows.getString("ten_album"));
+                    album.setNghesiId(id);
+                    album.setAnhBia(rows.getString("anh_bia"));
+                    album.setNamPhatHanh(rows.getObject("nam_phat_hanh", Integer.class));
+                    albums.add(album);
+                }
+            }
+        }
+        return albums;
+    }
 }

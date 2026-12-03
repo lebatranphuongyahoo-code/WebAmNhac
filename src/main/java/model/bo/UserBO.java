@@ -20,8 +20,9 @@ public class UserBO {
             return "Mật khẩu phải có ít nhất 6 ký tự.";
         if (!password.equals(confirm))
             return "Xác nhận mật khẩu không khớp.";
-        if (email == null || !EMAIL.matcher(email).matches())
+        if (email == null || email.length() > 100 || !EMAIL.matcher(email).matches())
             return "Email không hợp lệ.";
+        if (fullname != null && fullname.trim().length() > 100) return "Họ tên tối đa 100 ký tự.";
         if (dao.existsUsername(username)) return "Tên đăng nhập đã tồn tại.";
         if (dao.existsEmail(email)) return "Email đã tồn tại.";
 
@@ -54,7 +55,8 @@ public class UserBO {
     }
 
     public String updateProfile(int id, String fullname, String email) throws Exception {
-        if (email == null || !EMAIL.matcher(email).matches()) return "Email không hợp lệ.";
+        if (email == null || email.length() > 100 || !EMAIL.matcher(email).matches()) return "Email không hợp lệ.";
+        if (fullname != null && fullname.trim().length() > 100) return "Họ tên tối đa 100 ký tự.";
         User old = dao.findByEmail(email);
         if (old != null && old.getId() != id) return "Email đã được sử dụng.";
         dao.updateProfile(id, fullname == null ? "" : fullname.trim(), email.trim());
@@ -64,14 +66,12 @@ public class UserBO {
     public String updateRole(int adminId, int targetId, int role) throws Exception {
         if (adminId == targetId) return "Không thể tự hạ quyền chính mình.";
         if (role != User.ROLE_ADMIN && role != User.ROLE_USER) return "Quyền không hợp lệ.";
-        dao.updateRole(targetId, role);
-        return null;
+        return dao.updateRole(targetId, role) ? null : "Không tìm thấy tài khoản.";
     }
 
     public String deleteUser(int adminId, int targetId) throws Exception {
         if (adminId == targetId) return "Không thể tự xóa tài khoản của mình.";
-        dao.delete(targetId);
-        return null;
+        return dao.delete(targetId) ? null : "Không tìm thấy tài khoản.";
     }
 
     public User findById(int id) throws Exception {

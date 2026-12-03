@@ -3,6 +3,7 @@
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ include file="/WEB-INF/views/common/header.jspf" %>
+<%@ include file="/WEB-INF/views/user/_favorite-notice.jspf" %>
 
 <article class="card">
   <header class="section-header">
@@ -10,18 +11,18 @@
     <c:choose>
       <c:when test="${not empty sessionScope.currentUser}">
         <form method="post" action="${pageContext.request.contextPath}/user/favorite/toggle">
+          <%@ include file="/WEB-INF/views/common/csrf.jspf" %>
           <input type="hidden" name="baihatId" value="${baiHat.id}">
-          <button class="btn" type="submit">${favorite ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'}</button>
+          <button class="btn ${favorite ? 'is-saved' : 'btn-secondary'}" type="submit"><svg class="icon" aria-hidden="true"><use href="${icons}#heart"/></svg> ${favorite ? 'Bỏ yêu thích' : 'Lưu bài hát'}</button>
         </form>
       </c:when>
-      <c:otherwise><a class="btn btn-secondary" href="${pageContext.request.contextPath}/login">Đăng nhập để lưu bài hát</a></c:otherwise>
+      <c:otherwise><a class="btn btn-secondary" href="${ctx}/login?song=${baiHat.id}"><svg class="icon" aria-hidden="true"><use href="${icons}#heart"/></svg> Đăng nhập để lưu bài hát</a></c:otherwise>
     </c:choose>
   </header>
   <div class="song-meta-list">
-    <span>Thông tin bài hát</span>
     <span>Nghệ sĩ: <a href="${pageContext.request.contextPath}/nghesi/detail?id=${baiHat.nghesiId}"><c:out value="${baiHat.tenNgheSi}"/></a></span>
-    <span>Album: <c:out value="${empty baiHat.tenAlbum ? 'Chưa cập nhật' : baiHat.tenAlbum}"/></span>
-    <span><c:out value="${baiHat.luotNghe}"/> lượt nghe</span>
+    <c:if test="${not empty baiHat.tenAlbum}"><span>Album: <c:out value="${baiHat.tenAlbum}"/></span></c:if>
+    <span><c:out value="${baiHat.luotNghe}"/> lượt xem</span>
     <c:if test="${not empty baiHat.namSangTac}"><span>Năm sáng tác: <c:out value="${baiHat.namSangTac}"/></span></c:if>
     <c:if test="${not empty baiHat.thoiLuongText}"><span>Thời lượng: <c:out value="${baiHat.thoiLuongText}"/></span></c:if>
   </div>
@@ -30,12 +31,12 @@
     <c:when test="${not empty baiHat.loiBaiHat}"><div class="lyrics-box"><c:out value="${baiHat.loiBaiHat}"/></div></c:when>
     <c:otherwise><p class="empty-state">Chưa có lời bài hát.</p></c:otherwise>
   </c:choose>
-  <c:if test="${not empty baiHat.linkNghe}">
+  <c:choose><c:when test="${not empty baiHat.linkNghe}">
     <details class="card">
       <summary>Nghe thêm trên YouTube</summary>
       <div class="video-wrap"><iframe src="${fn:escapeXml(baiHat.linkNghe)}" title="Nghe ${fn:escapeXml(baiHat.tenBaiHat)} trên YouTube" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>
     </details>
-  </c:if>
+  </c:when><c:otherwise><p class="muted">Chưa có video cho bài hát này.</p></c:otherwise></c:choose>
 </article>
 <p><a href="${pageContext.request.contextPath}/baihat">← Về danh sách bài hát</a></p>
 

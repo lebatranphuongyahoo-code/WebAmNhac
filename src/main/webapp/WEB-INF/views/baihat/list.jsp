@@ -31,7 +31,7 @@
           <p class="card-meta"><c:out value="${b.tenNgheSi}"/></p>
           <div class="card-footer-row">
             <span class="badge badge-neutral"><c:out value="${b.tenTheLoai}"/></span>
-            <span><c:out value="${b.luotNghe}"/> lượt nghe<c:if test="${not empty b.thoiLuongText}"> · <c:out value="${b.thoiLuongText}"/></c:if></span>
+            <span><c:out value="${b.luotNghe}"/> lượt xem<c:if test="${not empty b.thoiLuongText}"> · <c:out value="${b.thoiLuongText}"/></c:if></span>
           </div>
         </article>
       </c:forEach>

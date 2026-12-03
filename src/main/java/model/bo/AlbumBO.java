@@ -2,7 +2,7 @@ package model.bo;
 
 import model.bean.Album;
 import model.dao.AlbumDAO;
-import model.dao.LookupDAO;
+import model.dao.NgheSiDAO;
 
 import java.time.Year;
 import java.util.ArrayList;
@@ -27,7 +27,8 @@ public class AlbumBO {
             errors.add("Năm phát hành không hợp lệ");
         }
         try {
-            if (new LookupDAO().allNgheSi().stream().noneMatch(n -> n.getId() == album.getNghesiId())) {
+            if (!errors.isEmpty()) return errors;
+            if (new NgheSiDAO().findById(album.getNghesiId()) == null) {
                 errors.add("Nghệ sĩ không tồn tại");
             }
             if (errors.isEmpty()) {

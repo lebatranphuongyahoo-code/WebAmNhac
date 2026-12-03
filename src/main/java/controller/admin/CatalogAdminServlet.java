@@ -33,8 +33,13 @@ public class CatalogAdminServlet extends HttpServlet {
                     default -> genres.list();
                 });
                 var session = req.getSession(false);
-                req.setAttribute("notice", session.getAttribute("catalogNotice"));
-                session.removeAttribute("catalogNotice");
+                if (session != null) {
+                    String noticeKey = "catalogNotice." + catalog;
+                    req.setAttribute("notice", session.getAttribute(noticeKey));
+                    session.removeAttribute(noticeKey);
+                    req.setAttribute("noticeError", session.getAttribute(noticeKey + ".error"));
+                    session.removeAttribute(noticeKey + ".error");
+                }
                 req.getRequestDispatcher(VIEW).forward(req, res);
             } else if ("/form".equals(action)) {
                 int id = parseId(req.getParameter("id"), true);
@@ -66,7 +71,7 @@ public class CatalogAdminServlet extends HttpServlet {
                     case "album" -> albums.findById(id) == null ? "Không tìm thấy album." : albums.delete(id);
                     default -> genres.findById(id) == null ? "Không tìm thấy thể loại." : genres.delete(id);
                 };
-                back(req, res, error == null ? "Đã xóa mục." : error);
+                back(req, res, catalog, error == null ? "Đã xóa mục." : error, error != null);
             } else if ("/save".equals(action)) {
                 int id = parseId(req.getParameter("id"), true);
                 switch (catalog) {
@@ -123,7 +128,7 @@ public class CatalogAdminServlet extends HttpServlet {
 
     private void finish(HttpServletRequest req, HttpServletResponse res, String catalog, Object entry, List<String> errors)
             throws Exception {
-        if (errors.isEmpty()) back(req, res, "Đã lưu mục.");
+        if (errors.isEmpty()) back(req, res, catalog, "Đã lưu mục.", false);
         else showForm(req, res, catalog, entry, errors);
     }
 
@@ -135,8 +140,10 @@ public class CatalogAdminServlet extends HttpServlet {
         req.getRequestDispatcher(VIEW).forward(req, res);
     }
 
-    private void back(HttpServletRequest req, HttpServletResponse res, String notice) throws IOException {
-        req.getSession().setAttribute("catalogNotice", notice);
+    private void back(HttpServletRequest req, HttpServletResponse res, String catalog, String notice, boolean error) throws IOException {
+        String key = "catalogNotice." + catalog;
+        req.getSession().setAttribute(key, notice);
+        req.getSession().setAttribute(key + ".error", error);
         res.sendRedirect((String) req.getAttribute("catalogPath"));
     }
 

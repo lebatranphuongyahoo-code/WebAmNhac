@@ -2,12 +2,18 @@ package model.bo;
 
 import model.bean.BaiHat;
 import model.dao.BaiHatDAO;
+import model.dao.AlbumDAO;
+import model.dao.NgheSiDAO;
+import model.dao.TheLoaiDAO;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.regex.Pattern;
 
 public class BaiHatBO {
     private final BaiHatDAO dao = new BaiHatDAO();
+    private static final Pattern YOUTUBE = Pattern.compile(
+            "https://(?:(?:www\\.)?youtube\\.com/(?:embed/|watch\\?v=)|youtu\\.be/|www\\.youtube-nocookie\\.com/embed/)([A-Za-z0-9_-]{11})(?:[?&#][^\\s]*)?");
 
     public static class Page {
         private final List<BaiHat> items; private final int page, totalPages, total;
@@ -33,7 +39,9 @@ public class BaiHatBO {
     public BaiHat findDetail(int id) throws Exception {
         if (id <= 0) return null;
         dao.tangLuotNghe(id);
-        return dao.findById(id);
+        BaiHat song = dao.findById(id);
+        if (song != null) song.setLinkNghe(normalizeVideo(song.getLinkNghe()));
+        return song;
     }
 
     public BaiHat find(int id) throws Exception { return dao.findById(id); }
@@ -43,7 +51,7 @@ public class BaiHatBO {
     public boolean update(BaiHat b) throws Exception { return dao.update(b); }
     public boolean delete(int id) throws Exception { return dao.delete(id); }
 
-    public List<String> validate(BaiHat b) {
+    public List<String> validate(BaiHat b) throws Exception {
         List<String> e = new ArrayList<>();
         String name = b.getTenBaiHat() == null ? "" : b.getTenBaiHat().trim();
         b.setTenBaiHat(name);
@@ -54,15 +62,28 @@ public class BaiHatBO {
         if (b.getNamSangTac() != null && (b.getNamSangTac() < 1900 || b.getNamSangTac() > Year.now().getValue() + 1))
             e.add("Năm sáng tác không hợp lệ.");
         if (b.getThoiLuong() != null && b.getThoiLuong() < 0) e.add("Thời lượng phải lớn hơn hoặc bằng 0.");
-        if (b.getLinkNghe() != null && !b.getLinkNghe().trim().isEmpty()) {
-            String l = b.getLinkNghe().trim();
-            if (l.startsWith("https://www.youtube.com/watch?v=")) l = "https://www.youtube.com/embed/" + l.substring(l.indexOf("v=") + 2).split("&")[0];
-            else if (l.startsWith("https://youtu.be/")) l = "https://www.youtube.com/embed/" + l.substring(17).split("[?&]")[0];
-            b.setLinkNghe(l);
-            if (!(l.startsWith("https://www.youtube.com/embed/") || l.startsWith("https://www.youtube-nocookie.com/embed/")))
-                e.add("Link nghe phải là link YouTube embed.");
-        } else b.setLinkNghe(null);
+        String video = normalizeVideo(b.getLinkNghe());
+        if (video == null && b.getLinkNghe() != null && !b.getLinkNghe().isBlank()) {
+            e.add("Nhập đường dẫn tới một video YouTube hợp lệ.");
+        } else {
+            b.setLinkNghe(video);
+        }
+        if (!e.isEmpty()) return e;
+        if (new NgheSiDAO().findById(b.getNghesiId()) == null) e.add("Nghệ sĩ không còn tồn tại.");
+        if (new TheLoaiDAO().findById(b.getTheloaiId()) == null) e.add("Thể loại không còn tồn tại.");
+        if (b.getAlbumId() != null) {
+            var album = new AlbumDAO().findById(b.getAlbumId());
+            if (album == null || album.getNghesiId() != b.getNghesiId()) {
+                e.add("Album phải thuộc nghệ sĩ của bài hát.");
+            }
+        }
         return e;
+    }
+
+    private String normalizeVideo(String raw) {
+        if (raw == null || raw.length() > 255) return null;
+        var match = YOUTUBE.matcher(raw.trim());
+        return match.matches() ? "https://www.youtube-nocookie.com/embed/" + match.group(1) : null;
     }
 
     public List<BaiHat> search(String q) throws Exception {

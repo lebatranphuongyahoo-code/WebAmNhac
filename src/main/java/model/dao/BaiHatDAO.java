@@ -26,7 +26,7 @@ public class BaiHatDAO {
         b.setLoiBaiHat(rs.getString("loi_bai_hat"));
         b.setLinkNghe(rs.getString("link_nghe"));
         b.setLuotNghe(rs.getInt("luot_nghe"));
-        b.setCreatedAt(rs.getTimestamp("created_at"));
+        b.setCreatedAt(rs.getObject("created_at", java.time.LocalDateTime.class));
         b.setTenNgheSi(rs.getString("ten_nghesi"));
         b.setTenAlbum(rs.getString("ten_album"));
         b.setTenTheLoai(rs.getString("ten_theloai"));

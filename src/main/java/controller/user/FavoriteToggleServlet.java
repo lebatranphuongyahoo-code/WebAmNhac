@@ -6,7 +6,6 @@ import model.bo.YeuThichBO;
 import model.utils.SessionUtils;
 
 import java.io.IOException;
-import java.net.URI;
 
 @WebServlet(urlPatterns = {"/user/favorite/toggle"})
 public class FavoriteToggleServlet extends HttpServlet {
@@ -16,24 +15,22 @@ public class FavoriteToggleServlet extends HttpServlet {
         int id;
         try {
             id = Integer.parseInt(req.getParameter("baihatId"));
-            bo.toggle(SessionUtils.getUser(req).getId(), id);
-        } catch (Exception e) {
-            res.sendRedirect(req.getContextPath() + "/baihat");
+            if (id <= 0) throw new NumberFormatException();
+        } catch (NumberFormatException e) {
+            res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Mã bài hát không hợp lệ.");
             return;
         }
 
-        String referer = req.getHeader("Referer");
-        String host = req.getServerName();
-        if (referer != null) {
-            try {
-                URI uri = URI.create(referer);
-                if (host.equalsIgnoreCase(uri.getHost())) {
-                    res.sendRedirect(referer);
-                    return;
-                }
-            } catch (IllegalArgumentException ignored) {
-            }
+        boolean fromFavorites = "favorites".equals(req.getParameter("from"));
+        String status;
+        try {
+            boolean saved = bo.toggle(SessionUtils.getUser(req).getId(), id);
+            status = saved ? "added" : "removed";
+        } catch (Exception e) {
+            log("Could not update favorites", e);
+            status = "error";
         }
-        res.sendRedirect(req.getContextPath() + "/baihat/detail?id=" + id);
+        String destination = fromFavorites ? "/user/favorites?" : "/baihat/detail?id=" + id + "&";
+        res.sendRedirect(req.getContextPath() + destination + "saved=" + status);
     }
 }

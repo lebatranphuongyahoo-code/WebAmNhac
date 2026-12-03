@@ -12,15 +12,16 @@
   <div class="card">
     <h2>Thông tin cá nhân</h2>
     <form method="post" action="${pageContext.request.contextPath}/user/profile">
+      <%@ include file="/WEB-INF/views/common/csrf.jspf" %>
       <input type="hidden" name="action" value="profile">
       <p>Tên đăng nhập<br><strong><c:out value="${sessionScope.currentUser.username}"/></strong></p>
       <div class="form-group">
         <label for="fullname">Họ tên</label>
-        <input id="fullname" name="fullname" autocomplete="name" value="${fn:escapeXml(pageContext.request.method == 'POST' ? param.fullname : sessionScope.currentUser.fullname)}">
+        <input id="fullname" name="fullname" autocomplete="name" maxlength="100" value="${fn:escapeXml(param.action == 'profile' ? param.fullname : sessionScope.currentUser.fullname)}">
       </div>
       <div class="form-group">
         <label for="email">Email</label>
-        <input id="email" type="email" name="email" autocomplete="email" required value="${fn:escapeXml(pageContext.request.method == 'POST' ? param.email : sessionScope.currentUser.email)}">
+        <input id="email" type="email" name="email" autocomplete="email" maxlength="100" required value="${fn:escapeXml(param.action == 'profile' ? param.email : sessionScope.currentUser.email)}">
       </div>
       <button class="btn" type="submit">Lưu hồ sơ</button>
     </form>
@@ -29,6 +30,7 @@
     <h2>Đổi mật khẩu</h2>
     <form method="post" action="${pageContext.request.contextPath}/user/profile">
       <input type="hidden" name="action" value="password">
+      <%@ include file="/WEB-INF/views/common/csrf.jspf" %>
       <div class="form-group">
         <label for="oldPassword">Mật khẩu hiện tại</label>
         <input id="oldPassword" type="password" name="oldPassword" autocomplete="current-password" required>

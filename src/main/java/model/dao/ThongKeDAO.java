@@ -60,6 +60,6 @@ public class ThongKeDAO {
         b.setNamSangTac((Integer) r.getObject("nam_sang_tac")); b.setThoiLuong((Integer) r.getObject("thoi_luong"));
         b.setLinkNghe(r.getString("link_nghe")); b.setLuotNghe(r.getInt("luot_nghe"));
         b.setTenNgheSi(r.getString("ten_nghesi")); b.setTenTheLoai(r.getString("ten_theloai")); b.setTenAlbum(r.getString("ten_album"));
-        b.setCreatedAt(r.getTimestamp("created_at")); return b;
+        b.setCreatedAt(r.getObject("created_at", java.time.LocalDateTime.class)); return b;
     }
 }

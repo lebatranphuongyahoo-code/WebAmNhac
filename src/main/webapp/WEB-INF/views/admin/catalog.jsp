@@ -1,14 +1,14 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
 <% request.setAttribute("extraCss", "admin.css"); %>
-<%@ include file="/WEB-INF/views/common/header.jspf" %>
-<%@ include file="/WEB-INF/views/admin/_nav.jspf" %>
+<%@ include file="/WEB-INF/views/admin/_layout-start.jspf" %>
 <div class="admin-content">
-<h1><c:out value="${pageTitle}"/></h1>
+<c:set var="entity" value="${kind eq 'nghesi' ? 'nghệ sĩ' : (kind eq 'album' ? 'album' : 'thể loại')}"/>
 <c:choose>
   <c:when test="${not empty entry}">
-    <h2>${entry.id == 0 ? 'Thêm mục' : 'Sửa mục'}</h2>
-    <c:forEach var="error" items="${errors}"><p class="error" role="alert"><c:out value="${error}"/></p></c:forEach>
+    <h1>${entry.id == 0 ? 'Thêm' : 'Sửa'} <c:out value="${entity}"/></h1>
+    <c:forEach var="error" items="${errors}"><p class="alert alert-error" role="alert"><c:out value="${error}"/></p></c:forEach>
     <form class="card" method="post" action="${catalogPath}/save">
+      <%@ include file="/WEB-INF/views/common/csrf.jspf" %>
       <input type="hidden" name="id" value="${entry.id}">
       <c:choose>
         <c:when test="${kind == 'nghesi'}">
@@ -37,8 +37,8 @@
     </form>
   </c:when>
   <c:otherwise>
-    <c:if test="${not empty notice}"><p role="status"><c:out value="${notice}"/></p></c:if>
-    <p><a class="btn" href="${catalogPath}/form">Thêm mới</a></p>
+    <div class="section-header"><h1><c:out value="${pageTitle}"/></h1><a class="btn" href="${catalogPath}/form"><svg class="icon" aria-hidden="true"><use href="${icons}#plus"/></svg> Thêm <c:out value="${entity}"/></a></div>
+    <c:if test="${not empty notice}"><p class="alert ${noticeError ? 'alert-error' : 'alert-success'}" role="${noticeError ? 'alert' : 'status'}"><c:out value="${notice}"/></p></c:if>
     <c:choose>
       <c:when test="${empty items}"><p class="empty-state">Chưa có dữ liệu trong danh mục này.</p></c:when>
       <c:otherwise>
@@ -55,7 +55,8 @@
                 <td>
                   <div class="table-actions">
                     <a class="btn btn-secondary btn-sm" href="${catalogPath}/form?id=${item.id}">Sửa</a>
-                    <form method="post" action="${catalogPath}/delete" onsubmit="return confirm('Xóa mục này?')">
+                    <form method="post" action="${catalogPath}/delete" onsubmit="return confirm('${kind eq 'album' ? 'Xóa album này? Bài hát được giữ lại và sẽ không còn thuộc album.' : 'Xóa mục này?'}')">
+                      <%@ include file="/WEB-INF/views/common/csrf.jspf" %>
                       <input type="hidden" name="id" value="${item.id}"><button class="btn btn-danger btn-sm" type="submit">Xóa</button>
                     </form>
                   </div>
@@ -69,4 +70,4 @@
   </c:otherwise>
 </c:choose>
 </div>
-<%@ include file="/WEB-INF/views/common/footer.jspf" %>
+<%@ include file="/WEB-INF/views/admin/_layout-end.jspf" %>

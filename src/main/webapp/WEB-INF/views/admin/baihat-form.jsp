@@ -3,13 +3,13 @@
 <% request.setAttribute("extraCss", "admin.css"); %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
-<%@ include file="/WEB-INF/views/common/header.jspf" %>
-<%@ include file="/WEB-INF/views/admin/_nav.jspf" %>
+<%@ include file="/WEB-INF/views/admin/_layout-start.jspf" %>
 
 <div class="admin-content">
 <div class="section-header"><div><h1>${baiHat.id == 0 ? 'Thêm bài hát' : 'Sửa bài hát'}</h1><p class="muted">Nhập thông tin bài hát và chọn nghệ sĩ, thể loại.</p></div></div>
 <c:forEach var="e" items="${errors}"><p class="alert alert-error" role="alert"><c:out value="${e}"/></p></c:forEach>
 <form class="card" method="post" action="${pageContext.request.contextPath}/admin/baihat/save">
+  <%@ include file="/WEB-INF/views/common/csrf.jspf" %>
   <input type="hidden" name="id" value="${baiHat.id}">
   <div class="form-group">
     <label for="song-name">Tên bài hát</label>
@@ -63,4 +63,4 @@
 </form>
 </div>
 
-<%@ include file="/WEB-INF/views/common/footer.jspf" %>
+<%@ include file="/WEB-INF/views/admin/_layout-end.jspf" %>

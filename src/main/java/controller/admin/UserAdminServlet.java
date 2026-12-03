@@ -15,6 +15,11 @@ public class UserAdminServlet extends HttpServlet {
 
     protected void doGet(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException {
+        if (!req.getServletPath().equals("/admin/users")) {
+            res.setHeader("Allow", "POST");
+            res.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
+            return;
+        }
         try {
             req.setAttribute("users", bo.listAll());
             req.getRequestDispatcher("/WEB-INF/views/admin/users.jsp").forward(req, res);
@@ -27,6 +32,11 @@ public class UserAdminServlet extends HttpServlet {
     protected void doPost(HttpServletRequest req, HttpServletResponse res) throws IOException {
         User admin = SessionUtils.getUser(req);
         String path = req.getServletPath();
+        if (!path.equals("/admin/users/role") && !path.equals("/admin/users/delete")) {
+            res.setHeader("Allow", "GET, HEAD");
+            res.sendError(HttpServletResponse.SC_METHOD_NOT_ALLOWED);
+            return;
+        }
         String message = null;
         try {
             int id = Integer.parseInt(req.getParameter("id"));

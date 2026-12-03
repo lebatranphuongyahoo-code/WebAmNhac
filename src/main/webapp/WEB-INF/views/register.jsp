@@ -13,6 +13,7 @@
     </header>
     <c:if test="${not empty error}"><p class="alert alert-error" role="alert"><c:out value="${error}"/></p></c:if>
     <form method="post" action="${pageContext.request.contextPath}/register">
+      <%@ include file="/WEB-INF/views/common/csrf.jspf" %>
       <div class="form-group">
         <label for="username">Tên đăng nhập</label>
         <input id="username" name="username" autocomplete="username" required value="${fn:escapeXml(param.username)}">

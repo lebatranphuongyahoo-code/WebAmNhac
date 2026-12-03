@@ -16,7 +16,7 @@ public class LoginServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req, HttpServletResponse res)
             throws ServletException, IOException {
         if (SessionUtils.isLoggedIn(req)) {
-            res.sendRedirect(req.getContextPath() + "/home");
+            res.sendRedirect(req.getContextPath() + destination(req, SessionUtils.getUser(req)));
             return;
         }
         req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, res);
@@ -32,12 +32,26 @@ public class LoginServlet extends HttpServlet {
                 req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, res);
                 return;
             }
-            if (req.getSession(false) != null) req.changeSessionId();
+            if (req.getSession(false) != null) {
+                req.changeSessionId();
+                req.getSession(false).removeAttribute("csrfToken");
+            }
             SessionUtils.login(req, user);
-            res.sendRedirect(req.getContextPath() + (user.isAdmin() ? "/admin/dashboard" : "/home"));
+            res.sendRedirect(req.getContextPath() + destination(req, user));
         } catch (Exception e) {
             req.setAttribute("error", "Không thể đăng nhập lúc này.");
             req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, res);
         }
+    }
+
+    private String destination(HttpServletRequest req, User user) {
+        String song = req.getParameter("song");
+        try {
+            int id = Integer.parseInt(song);
+            if (id > 0) return "/baihat/detail?id=" + id;
+        } catch (NumberFormatException ignored) {
+            // Dang nhap tu menu tai khoan, khong co bai hat can quay lai.
+        }
+        return user.isAdmin() ? "/admin/dashboard" : "/home";
     }
 }

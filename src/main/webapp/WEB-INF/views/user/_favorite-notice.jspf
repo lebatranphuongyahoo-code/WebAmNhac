@@ -1,0 +1,6 @@
+<%@ page pageEncoding="UTF-8" %>
+<c:choose>
+  <c:when test="${param.saved eq 'added'}"><p class="alert alert-success" role="status">Đã lưu bài hát.</p></c:when>
+  <c:when test="${param.saved eq 'removed'}"><p class="alert alert-success" role="status">Đã bỏ yêu thích.</p></c:when>
+  <c:when test="${param.saved eq 'error'}"><p class="alert alert-error" role="alert">Không cập nhật được yêu thích. Hãy thử lại.</p></c:when>
+</c:choose>
