@@ -39,6 +39,9 @@ public class BaiHatAdminServlet extends HttpServlet {
                     return;
                 }
                 req.setAttribute("baiHat", song);
+                var content = bo.readContent(song.getLoiBaiHat());
+                req.setAttribute("gioiThieuBaiHat", content.gioiThieu());
+                req.setAttribute("loiBaiHat", content.loi());
                 loadLookups(req);
                 req.getRequestDispatcher("/WEB-INF/views/admin/baihat-form.jsp").forward(req, res);
                 return;
@@ -113,6 +116,8 @@ public class BaiHatAdminServlet extends HttpServlet {
             throws Exception {
         req.setAttribute("errors", errors);
         req.setAttribute("baiHat", song);
+        req.setAttribute("gioiThieuBaiHat", req.getParameter("gioiThieuBaiHat"));
+        req.setAttribute("loiBaiHat", req.getParameter("loiBaiHat"));
         loadLookups(req);
         req.getRequestDispatcher("/WEB-INF/views/admin/baihat-form.jsp").forward(req, res);
     }
@@ -130,7 +135,7 @@ public class BaiHatAdminServlet extends HttpServlet {
         song.setAlbumId(nullable(req.getParameter("albumId"), "Album", errors));
         song.setNamSangTac(nullable(req.getParameter("namSangTac"), "Năm sáng tác", errors));
         song.setThoiLuong(nullable(req.getParameter("thoiLuong"), "Thời lượng", errors));
-        song.setLoiBaiHat(req.getParameter("loiBaiHat"));
+        bo.setContent(song, req.getParameter("gioiThieuBaiHat"), req.getParameter("loiBaiHat"), errors);
         song.setLinkNghe(req.getParameter("linkNghe"));
         return song;
     }

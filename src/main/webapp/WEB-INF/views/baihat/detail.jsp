@@ -26,11 +26,18 @@
     <c:if test="${not empty baiHat.namSangTac}"><span>Năm sáng tác: <c:out value="${baiHat.namSangTac}"/></span></c:if>
     <c:if test="${not empty baiHat.thoiLuongText}"><span>Thời lượng: <c:out value="${baiHat.thoiLuongText}"/></span></c:if>
   </div>
-  <h2>Lời bài hát</h2>
-  <c:choose>
-    <c:when test="${not empty baiHat.loiBaiHat}"><div class="lyrics-box"><c:out value="${baiHat.loiBaiHat}"/></div></c:when>
-    <c:otherwise><p class="empty-state">Chưa có lời bài hát.</p></c:otherwise>
-  </c:choose>
+  <c:if test="${not empty gioiThieuBaiHat}">
+    <section aria-labelledby="song-intro-title">
+      <h2 id="song-intro-title">Giới thiệu bài hát</h2>
+      <p class="lyrics-box"><c:out value="${gioiThieuBaiHat}"/></p>
+    </section>
+  </c:if>
+  <c:if test="${not empty loiBaiHat}">
+    <section aria-labelledby="song-lyrics-title">
+      <h2 id="song-lyrics-title">Lời bài hát</h2>
+      <div class="lyrics-box"><c:out value="${loiBaiHat}"/></div>
+    </section>
+  </c:if>
   <c:choose><c:when test="${not empty baiHat.linkNghe}">
     <details class="card">
       <summary>Nghe thêm trên YouTube</summary>

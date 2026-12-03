@@ -5,6 +5,7 @@ import model.dao.BaiHatDAO;
 import model.dao.AlbumDAO;
 import model.dao.NgheSiDAO;
 import model.dao.TheLoaiDAO;
+import java.nio.charset.StandardCharsets;
 import java.time.Year;
 import java.util.ArrayList;
 import java.util.List;
@@ -12,6 +13,11 @@ import java.util.regex.Pattern;
 
 public class BaiHatBO {
     private final BaiHatDAO dao = new BaiHatDAO();
+    // Giữ định dạng lời cũ, dùng tiêu đề có dòng riêng cho bản ghi có giới thiệu.
+    private static final String INTRO_HEADER = "Giới thiệu:\n";
+    private static final String LYRICS_SEPARATOR = "\n\nLời bài hát:\n";
+    private static final Pattern LEGACY_LYRICS_PLACEHOLDER = Pattern.compile(
+            "(?iu)l[oờ]i b[aà]i h[aá]t \\(m[aẫ]u\\)\\.*");
     private static final Pattern YOUTUBE = Pattern.compile(
             "https://(?:(?:www\\.)?youtube\\.com/(?:embed/|watch\\?v=)|youtu\\.be/|www\\.youtube-nocookie\\.com/embed/)([A-Za-z0-9_-]{11})(?:[?&#][^\\s]*)?");
 
@@ -50,6 +56,34 @@ public class BaiHatBO {
     public int insert(BaiHat b) throws Exception { return dao.insert(b); }
     public boolean update(BaiHat b) throws Exception { return dao.update(b); }
     public boolean delete(int id) throws Exception { return dao.delete(id); }
+
+    public record NoiDung(String gioiThieu, String loi) {}
+
+    public NoiDung readContent(String text) {
+        if (text == null || text.isBlank() || LEGACY_LYRICS_PLACEHOLDER.matcher(text.strip()).matches()) {
+            return new NoiDung("", "");
+        }
+        if (!text.startsWith(INTRO_HEADER)) return new NoiDung("", text);
+        String content = text.substring(INTRO_HEADER.length());
+        int separator = content.indexOf(LYRICS_SEPARATOR);
+        if (separator < 0) return new NoiDung(content, "");
+        return new NoiDung(content.substring(0, separator), content.substring(separator + LYRICS_SEPARATOR.length()));
+    }
+
+    public void setContent(BaiHat song, String introduction, String lyrics, List<String> errors) {
+        String intro = introduction == null ? "" : introduction.strip().replace("\r\n", "\n").replace('\r', '\n');
+        String words = lyrics == null || lyrics.isBlank() ? "" : lyrics;
+        if (intro.length() > 2000) errors.add("Giới thiệu bài hát tối đa 2.000 ký tự.");
+        if (intro.lines().anyMatch("Lời bài hát:"::equals)) {
+            errors.add("Bỏ dòng tiêu đề ‘Lời bài hát:’ khỏi phần giới thiệu.");
+        }
+        String text = words;
+        if (!intro.isEmpty() || words.startsWith(INTRO_HEADER)) {
+            text = INTRO_HEADER + intro + (words.isEmpty() ? "" : LYRICS_SEPARATOR + words);
+        }
+        if (text.getBytes(StandardCharsets.UTF_8).length > 65535) errors.add("Nội dung bài hát vượt quá dung lượng cho phép.");
+        song.setLoiBaiHat(text.isEmpty() ? null : text);
+    }
 
     public List<String> validate(BaiHat b) throws Exception {
         List<String> e = new ArrayList<>();

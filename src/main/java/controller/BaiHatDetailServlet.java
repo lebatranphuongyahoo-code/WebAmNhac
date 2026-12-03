@@ -17,6 +17,9 @@ public class BaiHatDetailServlet extends HttpServlet {
             model.bean.BaiHat b = bo.findDetail(id);
             if (b == null) { res.sendError(404, "Không tìm thấy bài hát"); return; }
             req.setAttribute("baiHat", b);
+            var content = bo.readContent(b.getLoiBaiHat());
+            req.setAttribute("gioiThieuBaiHat", content.gioiThieu());
+            req.setAttribute("loiBaiHat", content.loi());
             User u = SessionUtils.getUser(req);
             req.setAttribute("favorite", u != null && bo.isFavorite(u.getId(), id));
             req.getRequestDispatcher("/WEB-INF/views/baihat/detail.jsp").forward(req,res);

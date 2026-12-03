@@ -53,8 +53,12 @@
     <input id="link" type="url" name="linkNghe" maxlength="255" placeholder="https://www.youtube.com/embed/..." value="${fn:escapeXml(baiHat.linkNghe)}">
   </div>
   <div class="form-group">
+    <label for="song-intro">Giới thiệu bài hát</label>
+    <textarea id="song-intro" name="gioiThieuBaiHat" rows="4" maxlength="2000"><c:out value="${gioiThieuBaiHat}"/></textarea>
+  </div>
+  <div class="form-group">
     <label for="lyrics">Lời bài hát</label>
-    <textarea id="lyrics" name="loiBaiHat" rows="8"><c:out value="${baiHat.loiBaiHat}"/></textarea>
+    <textarea id="lyrics" name="loiBaiHat" rows="8"><c:out value="${loiBaiHat}"/></textarea>
   </div>
   <div class="form-actions">
     <button class="btn" type="submit">Lưu bài hát</button>
