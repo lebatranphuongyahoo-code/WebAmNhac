@@ -15,33 +15,37 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="logo" href="${pageContext.request.contextPath}/home">♪ WebAmNhac</a>
-  <nav>
-    <a href="${pageContext.request.contextPath}/home">Trang chủ</a>
-    <a href="${pageContext.request.contextPath}/baihat">Bài hát</a>
-    <a href="${pageContext.request.contextPath}/nghesi">Nghệ sĩ</a>
-    <c:if test="${not empty sessionScope.currentUser}">
-      <a href="${pageContext.request.contextPath}/user/favorites">Yêu thích</a>
-    </c:if>
-    <c:if test="${sessionScope.currentUser.admin}">
-      <a href="${pageContext.request.contextPath}/admin/dashboard">Quản trị</a>
-    </c:if>
-  </nav>
-  <form class="search" action="${pageContext.request.contextPath}/search" method="get">
-    <input type="text" name="q" value="${fn:escapeXml(param.q)}" placeholder="Tìm bài hát, nghệ sĩ...">
-    <button class="btn" type="submit">Tìm</button>
-  </form>
-  <div class="auth">
-    <c:choose>
-      <c:when test="${not empty sessionScope.currentUser}">
-        <a href="${pageContext.request.contextPath}/user/profile">${fn:escapeXml(sessionScope.currentUser.username)}</a>
-        <a href="${pageContext.request.contextPath}/logout">Đăng xuất</a>
-      </c:when>
-      <c:otherwise>
-        <a href="${pageContext.request.contextPath}/login">Đăng nhập</a>
-        <a href="${pageContext.request.contextPath}/register">Đăng ký</a>
-      </c:otherwise>
-    </c:choose>
+  <div class="topbar-inner">
+    <a class="logo" href="${pageContext.request.contextPath}/home">
+      <span class="logo-mark" aria-hidden="true">♫</span> WebAmNhac
+    </a>
+    <nav class="main-nav" aria-label="Điều hướng chính">
+      <a href="${pageContext.request.contextPath}/home">Trang chủ</a>
+      <a href="${pageContext.request.contextPath}/baihat">Bài hát</a>
+      <a href="${pageContext.request.contextPath}/nghesi">Nghệ sĩ</a>
+      <c:if test="${not empty sessionScope.currentUser}">
+        <a href="${pageContext.request.contextPath}/user/favorites">Yêu thích</a>
+      </c:if>
+      <c:if test="${sessionScope.currentUser.admin}">
+        <a href="${pageContext.request.contextPath}/admin/dashboard">Quản trị</a>
+      </c:if>
+    </nav>
+    <form class="search" action="${pageContext.request.contextPath}/search" method="get" role="search">
+      <input type="search" name="q" aria-label="Tìm bài hát hoặc nghệ sĩ" value="${fn:escapeXml(param.q)}" placeholder="Tìm bài hát, nghệ sĩ...">
+      <button class="btn btn-sm" type="submit">Tìm</button>
+    </form>
+    <div class="auth">
+      <c:choose>
+        <c:when test="${not empty sessionScope.currentUser}">
+          <a class="user-pill" href="${pageContext.request.contextPath}/user/profile">${fn:escapeXml(sessionScope.currentUser.username)}</a>
+          <a class="auth-link" href="${pageContext.request.contextPath}/logout">Đăng xuất</a>
+        </c:when>
+        <c:otherwise>
+          <a class="auth-link" href="${pageContext.request.contextPath}/login">Đăng nhập</a>
+          <a class="btn btn-sm" href="${pageContext.request.contextPath}/register">Đăng ký</a>
+        </c:otherwise>
+      </c:choose>
+    </div>
   </div>
 </header>
 <main class="container">

@@ -33,24 +33,33 @@
   <c:otherwise>
     <c:if test="${not empty notice}"><p role="status"><c:out value="${notice}"/></p></c:if>
     <p><a class="btn" href="${catalogPath}/form">Thêm mới</a></p>
-    <c:if test="${empty items}"><p>Chưa có dữ liệu.</p></c:if>
-    <table>
-      <thead><tr><th>Tên</th><th>Thông tin</th><th>Thao tác</th></tr></thead>
-      <tbody><c:forEach var="item" items="${items}">
-        <tr>
-          <c:choose>
-            <c:when test="${kind == 'nghesi'}"><td><a href="${pageContext.request.contextPath}/nghesi/detail?id=${item.id}"><c:out value="${item.tenNgheSi}"/></a></td><td><c:out value="${item.quocGia}"/></td></c:when>
-            <c:when test="${kind == 'album'}"><td><c:out value="${item.tenAlbum}"/></td><td><c:out value="${item.tenNgheSi}"/> · <c:out value="${item.namPhatHanh}"/></td></c:when>
-            <c:otherwise><td><c:out value="${item.tenTheLoai}"/></td><td><c:out value="${item.moTa}"/></td></c:otherwise>
-          </c:choose>
-          <td><a href="${catalogPath}/form?id=${item.id}">Sửa</a>
-            <form method="post" action="${catalogPath}/delete" onsubmit="return confirm('Xóa mục này?')">
-              <input type="hidden" name="id" value="${item.id}"><button class="btn btn-danger" type="submit">Xóa</button>
-            </form>
-          </td>
-        </tr>
-      </c:forEach></tbody>
-    </table>
+    <c:choose>
+      <c:when test="${empty items}"><p class="empty-state">Chưa có dữ liệu trong danh mục này.</p></c:when>
+      <c:otherwise>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tên</th><th>Thông tin</th><th>Thao tác</th></tr></thead>
+            <tbody><c:forEach var="item" items="${items}">
+              <tr>
+                <c:choose>
+                  <c:when test="${kind == 'nghesi'}"><td><a href="${pageContext.request.contextPath}/nghesi/detail?id=${item.id}"><c:out value="${item.tenNgheSi}"/></a></td><td><c:out value="${item.quocGia}"/></td></c:when>
+                  <c:when test="${kind == 'album'}"><td><c:out value="${item.tenAlbum}"/></td><td><c:out value="${item.tenNgheSi}"/> · <c:out value="${item.namPhatHanh}"/></td></c:when>
+                  <c:otherwise><td><c:out value="${item.tenTheLoai}"/></td><td><c:out value="${item.moTa}"/></td></c:otherwise>
+                </c:choose>
+                <td>
+                  <div class="table-actions">
+                    <a class="btn btn-secondary btn-sm" href="${catalogPath}/form?id=${item.id}">Sửa</a>
+                    <form method="post" action="${catalogPath}/delete" onsubmit="return confirm('Xóa mục này?')">
+                      <input type="hidden" name="id" value="${item.id}"><button class="btn btn-danger btn-sm" type="submit">Xóa</button>
+                    </form>
+                  </div>
+                </td>
+              </tr>
+            </c:forEach></tbody>
+          </table>
+        </div>
+      </c:otherwise>
+    </c:choose>
   </c:otherwise>
 </c:choose>
 <%@ include file="/WEB-INF/views/common/footer.jspf" %>

@@ -21,6 +21,9 @@ public class BaiHatDetailServlet extends HttpServlet {
             req.setAttribute("favorite", u != null && bo.isFavorite(u.getId(), id));
             req.getRequestDispatcher("/WEB-INF/views/baihat/detail.jsp").forward(req,res);
         } catch (NumberFormatException e) { res.sendError(404, "Mã bài hát không hợp lệ"); }
-        catch(Exception e){ throw new ServletException(e); }
+        catch(Exception e) {
+            log("Could not load song details", e);
+            res.sendError(HttpServletResponse.SC_SERVICE_UNAVAILABLE, "Không tải được bài hát lúc này.");
+        }
     }
 }

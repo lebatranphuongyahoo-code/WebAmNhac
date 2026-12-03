@@ -4,7 +4,6 @@ import model.bean.User;
 import model.dao.UserDAO;
 import model.utils.PasswordUtils;
 
-import java.sql.SQLException;
 import java.util.List;
 import java.util.regex.Pattern;
 
@@ -14,7 +13,7 @@ public class UserBO {
     private static final Pattern EMAIL = Pattern.compile("^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$");
 
     public String register(String username, String password, String confirm,
-                            String email, String fullname) throws SQLException {
+                            String email, String fullname) throws Exception {
         if (username == null || !USERNAME.matcher(username).matches())
             return "Tên đăng nhập dài 3-30 ký tự, chỉ gồm chữ, số và dấu gạch dưới.";
         if (password == null || password.length() < 6)
@@ -36,14 +35,14 @@ public class UserBO {
         return null;
     }
 
-    public User login(String username, String password) throws SQLException {
+    public User login(String username, String password) throws Exception {
         if (username == null || password == null) return null;
         User u = dao.findByUsername(username);
         return u != null && u.getPassword().equals(PasswordUtils.sha256(password)) ? u : null;
     }
 
     public String changePassword(int id, String oldPassword, String newPassword,
-                                 String confirm) throws SQLException {
+                                 String confirm) throws Exception {
         User u = dao.findById(id);
         if (u == null || !u.getPassword().equals(PasswordUtils.sha256(oldPassword == null ? "" : oldPassword)))
             return "Mật khẩu hiện tại không đúng.";
@@ -54,7 +53,7 @@ public class UserBO {
         return null;
     }
 
-    public String updateProfile(int id, String fullname, String email) throws SQLException {
+    public String updateProfile(int id, String fullname, String email) throws Exception {
         if (email == null || !EMAIL.matcher(email).matches()) return "Email không hợp lệ.";
         User old = dao.findByEmail(email);
         if (old != null && old.getId() != id) return "Email đã được sử dụng.";
@@ -62,24 +61,24 @@ public class UserBO {
         return null;
     }
 
-    public String updateRole(int adminId, int targetId, int role) throws SQLException {
+    public String updateRole(int adminId, int targetId, int role) throws Exception {
         if (adminId == targetId) return "Không thể tự hạ quyền chính mình.";
         if (role != User.ROLE_ADMIN && role != User.ROLE_USER) return "Quyền không hợp lệ.";
         dao.updateRole(targetId, role);
         return null;
     }
 
-    public String deleteUser(int adminId, int targetId) throws SQLException {
+    public String deleteUser(int adminId, int targetId) throws Exception {
         if (adminId == targetId) return "Không thể tự xóa tài khoản của mình.";
         dao.delete(targetId);
         return null;
     }
 
-    public User findById(int id) throws SQLException {
+    public User findById(int id) throws Exception {
         return dao.findById(id);
     }
 
-    public List<User> listAll() throws SQLException {
+    public List<User> listAll() throws Exception {
         return dao.listAll();
     }
 }

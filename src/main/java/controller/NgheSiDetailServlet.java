@@ -24,6 +24,9 @@ public class NgheSiDetailServlet extends HttpServlet {
             req.setAttribute("baiHatList", bo.baiHat(id));
             req.setAttribute("albumList", bo.album(id));
             req.getRequestDispatcher("/WEB-INF/views/nghesi/detail.jsp").forward(req, resp);
-        } catch (Exception e) { resp.sendError(500, "Không tải được nghệ sĩ"); }
+        } catch (Exception e) {
+            log("Could not load artist details", e);
+            resp.sendError(HttpServletResponse.SC_SERVICE_UNAVAILABLE, "Không tải được thông tin nghệ sĩ lúc này.");
+        }
     }
 }

@@ -7,7 +7,6 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import model.bo.ThongKeBO;
 import java.io.IOException;
-import java.sql.SQLException;
 
 @WebServlet("/admin/dashboard")
 public class DashboardServlet extends HttpServlet {
@@ -23,7 +22,7 @@ public class DashboardServlet extends HttpServlet {
             req.setAttribute("views", bo.tongLuotNghe());
             req.setAttribute("top", bo.topBaiHatTheoLuotNghe(5));
             req.getRequestDispatcher("/WEB-INF/views/admin/dashboard.jsp").forward(req, res);
-        } catch (SQLException e) {
+        } catch (Exception e) {
             log("Could not load dashboard", e);
             res.sendError(503, "Không tải được thống kê.");
         }

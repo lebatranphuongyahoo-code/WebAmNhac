@@ -8,7 +8,6 @@ import model.bo.UserBO;
 import model.utils.SessionUtils;
 
 import java.io.IOException;
-import java.sql.SQLException;
 
 @WebServlet(urlPatterns = {"/login"})
 public class LoginServlet extends HttpServlet {
@@ -36,7 +35,7 @@ public class LoginServlet extends HttpServlet {
             if (req.getSession(false) != null) req.changeSessionId();
             SessionUtils.login(req, user);
             res.sendRedirect(req.getContextPath() + (user.isAdmin() ? "/admin/dashboard" : "/home"));
-        } catch (SQLException e) {
+        } catch (Exception e) {
             req.setAttribute("error", "Không thể đăng nhập lúc này.");
             req.getRequestDispatcher("/WEB-INF/views/login.jsp").forward(req, res);
         }

@@ -7,7 +7,6 @@ import model.utils.SessionUtils;
 import model.bo.YeuThichBO;
 
 import java.io.IOException;
-import java.sql.SQLException;
 
 @WebServlet(urlPatterns = {"/user/favorites"})
 public class FavoriteServlet extends HttpServlet {
@@ -18,7 +17,7 @@ public class FavoriteServlet extends HttpServlet {
         try {
             req.setAttribute("favorites", bo.list(SessionUtils.getUser(req).getId()));
             req.getRequestDispatcher("/WEB-INF/views/user/favorites.jsp").forward(req, res);
-        } catch (SQLException e) {
+        } catch (Exception e) {
             req.setAttribute("error", "Không thể tải danh sách yêu thích.");
             req.getRequestDispatcher("/WEB-INF/views/user/favorites.jsp").forward(req, res);
         }

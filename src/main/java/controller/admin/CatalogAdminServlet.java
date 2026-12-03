@@ -12,7 +12,6 @@ import model.bo.AlbumBO;
 import model.bo.NgheSiBO;
 import model.bo.TheLoaiBO;
 import java.io.IOException;
-import java.sql.SQLException;
 import java.util.List;
 
 @WebServlet(urlPatterns = {"/admin/nghesi/*", "/admin/album/*", "/admin/theloai/*"})
@@ -49,7 +48,7 @@ public class CatalogAdminServlet extends HttpServlet {
             } else res.sendError(404);
         } catch (NumberFormatException e) {
             res.sendError(400, "Mã không hợp lệ.");
-        } catch (SQLException e) {
+        } catch (Exception e) {
             log("Could not load catalog", e);
             res.sendError(503, "Không tải được danh mục.");
         }
@@ -101,7 +100,7 @@ public class CatalogAdminServlet extends HttpServlet {
             } else res.sendError(404);
         } catch (NumberFormatException e) {
             res.sendError(400, "Mã không hợp lệ.");
-        } catch (SQLException e) {
+        } catch (Exception e) {
             log("Could not update catalog", e);
             res.sendError(503, "Không cập nhật được danh mục.");
         }
@@ -121,13 +120,13 @@ public class CatalogAdminServlet extends HttpServlet {
     }
 
     private void finish(HttpServletRequest req, HttpServletResponse res, String catalog, Object entry, List<String> errors)
-            throws SQLException, ServletException, IOException {
+            throws Exception {
         if (errors.isEmpty()) back(req, res, "Đã lưu mục.");
         else showForm(req, res, catalog, entry, errors);
     }
 
     private void showForm(HttpServletRequest req, HttpServletResponse res, String catalog, Object entry, List<String> errors)
-            throws SQLException, ServletException, IOException {
+            throws Exception {
         req.setAttribute("entry", entry);
         req.setAttribute("errors", errors);
         if ("album".equals(catalog)) req.setAttribute("artists", artists.list());

@@ -17,8 +17,10 @@ public class BaiHatAdminServlet extends HttpServlet {
     protected void doGet(HttpServletRequest req,HttpServletResponse res)throws ServletException,IOException{
         try {
             if (req.getServletPath().endsWith("/form")) {
-                BaiHat b = new BaiHat(); String s=req.getParameter("id");
-                if(s!=null&&!s.isBlank()) b=bo.find(Integer.parseInt(s));
+                Integer id = parseId(req.getParameter("id"));
+                if (id == null) { res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Mã bài hát không hợp lệ."); return; }
+                BaiHat b = id == 0 ? new BaiHat() : bo.find(id);
+                if (b == null) { res.sendError(HttpServletResponse.SC_NOT_FOUND, "Không tìm thấy bài hát."); return; }
                 req.setAttribute("baiHat",b); loadLookups(req);
                 req.getRequestDispatcher("/WEB-INF/views/admin/baihat-form.jsp").forward(req,res);
             } else {
@@ -33,13 +35,18 @@ public class BaiHatAdminServlet extends HttpServlet {
         try {
             String path=req.getServletPath();
             if(path.endsWith("/delete")){
-                bo.delete(Integer.parseInt(req.getParameter("id")));
+                Integer id = parseId(req.getParameter("id"));
+                if (id == null || id == 0) { res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Mã bài hát không hợp lệ."); return; }
+                if (!bo.delete(id)) { res.sendError(HttpServletResponse.SC_NOT_FOUND, "Không tìm thấy bài hát."); return; }
                 redirect(req, res, "Đã xóa bài hát"); return;
             }
-            BaiHat b=read(req); String id=req.getParameter("id"); b.setId(id==null||id.isBlank()?0:Integer.parseInt(id));
+            Integer id = parseId(req.getParameter("id"));
+            if (id == null) { res.sendError(HttpServletResponse.SC_BAD_REQUEST, "Mã bài hát không hợp lệ."); return; }
+            BaiHat b=read(req); b.setId(id);
             List<String> errors=bo.validate(b);
             if(!errors.isEmpty()){ req.setAttribute("errors",errors); req.setAttribute("baiHat",b); loadLookups(req); req.getRequestDispatcher("/WEB-INF/views/admin/baihat-form.jsp").forward(req,res); return; }
-            if(b.getId()==0) bo.insert(b); else bo.update(b);
+            if(b.getId()==0) bo.insert(b);
+            else if (!bo.update(b)) { res.sendError(HttpServletResponse.SC_NOT_FOUND, "Không tìm thấy bài hát."); return; }
             redirect(req, res, "Đã lưu bài hát");
         } catch(Exception e){ throw new ServletException(e); }
     }
@@ -54,5 +61,10 @@ public class BaiHatAdminServlet extends HttpServlet {
     }
     private void loadLookups(HttpServletRequest r)throws Exception{LookupBO l=new LookupBO();r.setAttribute("ngheSis",l.allNgheSi());r.setAttribute("albums",l.allAlbum());r.setAttribute("theloais",l.allTheLoai());}
     private int parse(String s,int d){try{return Integer.parseInt(s);}catch(Exception e){return d;}}
+    private Integer parseId(String s) {
+        if (s == null || s.isBlank()) return 0;
+        try { int id = Integer.parseInt(s); return id > 0 ? id : null; }
+        catch (NumberFormatException e) { return null; }
+    }
     private Integer nullable(String s){try{return s==null||s.isBlank()?null:Integer.valueOf(s);}catch(Exception e){return null;}}
 }

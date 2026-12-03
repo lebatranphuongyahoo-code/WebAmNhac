@@ -1,3 +1,51 @@
 package model.bo;
-import model.bean.Album;import model.dao.AlbumDAO;import model.dao.LookupDAO;import java.sql.SQLException;import java.time.Year;import java.util.*;
-public class AlbumBO{private final AlbumDAO d=new AlbumDAO();public List<Album> list()throws SQLException{return d.list();}public Album findById(int id)throws SQLException{return d.findById(id);}public List<String> save(Album a){List<String>e=new ArrayList<>();if(a.getTenAlbum()==null||a.getTenAlbum().trim().isEmpty())e.add("Tên album không được trống");else if(a.getTenAlbum().length()>150)e.add("Tên album tối đa 150 ký tự");if(a.getNamPhatHanh()!=null&&(a.getNamPhatHanh()<1900||a.getNamPhatHanh()>Year.now().getValue()+1))e.add("Năm phát hành không hợp lệ");try{if(new LookupDAO().allNgheSi().stream().noneMatch(n->n.getId()==a.getNghesiId()))e.add("Nghệ sĩ không tồn tại");if(e.isEmpty()){if(a.getId()==0)d.insert(a);else d.update(a);}}catch(SQLException x){e.add("Không thể lưu album");}return e;}public String delete(int id){try{d.delete(id);return null;}catch(SQLException e){return "Không xóa được album";}}}
+
+import model.bean.Album;
+import model.dao.AlbumDAO;
+import model.dao.LookupDAO;
+
+import java.time.Year;
+import java.util.ArrayList;
+import java.util.List;
+
+public class AlbumBO {
+    private final AlbumDAO dao = new AlbumDAO();
+
+    public List<Album> list() throws Exception { return dao.list(); }
+
+    public Album findById(int id) throws Exception { return dao.findById(id); }
+
+    public List<String> save(Album album) {
+        List<String> errors = new ArrayList<>();
+        if (album.getTenAlbum() == null || album.getTenAlbum().trim().isEmpty()) {
+            errors.add("Tên album không được trống");
+        } else if (album.getTenAlbum().length() > 150) {
+            errors.add("Tên album tối đa 150 ký tự");
+        }
+        if (album.getNamPhatHanh() != null
+                && (album.getNamPhatHanh() < 1900 || album.getNamPhatHanh() > Year.now().getValue() + 1)) {
+            errors.add("Năm phát hành không hợp lệ");
+        }
+        try {
+            if (new LookupDAO().allNgheSi().stream().noneMatch(n -> n.getId() == album.getNghesiId())) {
+                errors.add("Nghệ sĩ không tồn tại");
+            }
+            if (errors.isEmpty()) {
+                if (album.getId() == 0) dao.insert(album);
+                else dao.update(album);
+            }
+        } catch (Exception e) {
+            errors.add("Không thể lưu album");
+        }
+        return errors;
+    }
+
+    public String delete(int id) {
+        try {
+            dao.delete(id);
+            return null;
+        } catch (Exception e) {
+            return "Không xóa được album";
+        }
+    }
+}

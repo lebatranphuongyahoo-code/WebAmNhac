@@ -6,6 +6,7 @@ import jakarta.servlet.http.*;
 import model.bo.BaiHatBO;
 import model.bo.LookupBO;
 import java.io.IOException;
+import java.util.List;
 
 @WebServlet(urlPatterns="/baihat")
 public class BaiHatServlet extends HttpServlet {
@@ -18,7 +19,13 @@ public class BaiHatServlet extends HttpServlet {
             req.setAttribute("theloaiId", genre);
             req.setAttribute("theloais", new LookupBO().allTheLoai());
             req.getRequestDispatcher("/WEB-INF/views/baihat/list.jsp").forward(req, res);
-        } catch (Exception e) { throw new ServletException(e); }
+        } catch (Exception e) {
+            log("Could not load songs", e);
+            req.setAttribute("data", new BaiHatBO.Page(List.of(), 1, 1, 0));
+            req.setAttribute("theloais", List.of());
+            req.setAttribute("error", "Không tải được danh sách bài hát lúc này.");
+            req.getRequestDispatcher("/WEB-INF/views/baihat/list.jsp").forward(req, res);
+        }
     }
     private int parse(String s,int d){try{return Integer.parseInt(s);}catch(Exception e){return d;}}
     private Integer nullableInt(String s){try{return s==null||s.isBlank()?null:Integer.valueOf(s);}catch(Exception e){return null;}}

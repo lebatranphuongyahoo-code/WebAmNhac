@@ -8,7 +8,6 @@ import model.bo.UserBO;
 import model.utils.SessionUtils;
 
 import java.io.IOException;
-import java.sql.SQLException;
 
 @WebServlet(urlPatterns = {"/admin/users", "/admin/users/role", "/admin/users/delete"})
 public class UserAdminServlet extends HttpServlet {
@@ -19,7 +18,7 @@ public class UserAdminServlet extends HttpServlet {
         try {
             req.setAttribute("users", bo.listAll());
             req.getRequestDispatcher("/WEB-INF/views/admin/users.jsp").forward(req, res);
-        } catch (SQLException e) {
+        } catch (Exception e) {
             req.setAttribute("error", "Không thể tải danh sách người dùng.");
             req.getRequestDispatcher("/WEB-INF/views/admin/users.jsp").forward(req, res);
         }
@@ -37,8 +36,10 @@ public class UserAdminServlet extends HttpServlet {
             } else {
                 message = bo.deleteUser(admin.getId(), id);
             }
-        } catch (NumberFormatException | SQLException e) {
+        } catch (NumberFormatException e) {
             message = "Dữ liệu không hợp lệ.";
+        } catch (Exception e) {
+            message = "Không thể cập nhật dữ liệu người dùng.";
         }
         String key = message == null ? "msg" : "err";
         String value = message == null

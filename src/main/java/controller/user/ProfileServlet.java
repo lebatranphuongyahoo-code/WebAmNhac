@@ -8,7 +8,6 @@ import model.bo.UserBO;
 import model.utils.SessionUtils;
 
 import java.io.IOException;
-import java.sql.SQLException;
 
 @WebServlet(urlPatterns = {"/user/profile"})
 public class ProfileServlet extends HttpServlet {
@@ -38,7 +37,7 @@ public class ProfileServlet extends HttpServlet {
                 if (error == null) req.getSession().setAttribute("success", "Đã đổi mật khẩu.");
                 else req.setAttribute("error", error);
             }
-        } catch (SQLException e) {
+        } catch (Exception e) {
             req.setAttribute("error", "Không thể cập nhật lúc này.");
         }
         if (req.getAttribute("error") != null) {

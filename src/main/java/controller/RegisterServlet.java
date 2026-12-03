@@ -6,7 +6,6 @@ import jakarta.servlet.http.*;
 import model.bo.UserBO;
 
 import java.io.IOException;
-import java.sql.SQLException;
 
 @WebServlet(urlPatterns = {"/register"})
 public class RegisterServlet extends HttpServlet {
@@ -29,7 +28,7 @@ public class RegisterServlet extends HttpServlet {
                 return;
             }
             res.sendRedirect(req.getContextPath() + "/login?registered=1");
-        } catch (SQLException e) {
+        } catch (Exception e) {
             req.setAttribute("error", "Không thể đăng ký lúc này.");
             req.getRequestDispatcher("/WEB-INF/views/register.jsp").forward(req, res);
         }

@@ -7,7 +7,6 @@ import model.utils.SessionUtils;
 
 import java.io.IOException;
 import java.net.URI;
-import java.sql.SQLException;
 
 @WebServlet(urlPatterns = {"/user/favorite/toggle"})
 public class FavoriteToggleServlet extends HttpServlet {
@@ -18,7 +17,7 @@ public class FavoriteToggleServlet extends HttpServlet {
         try {
             id = Integer.parseInt(req.getParameter("baihatId"));
             bo.toggle(SessionUtils.getUser(req).getId(), id);
-        } catch (NumberFormatException | SQLException e) {
+        } catch (Exception e) {
             res.sendRedirect(req.getContextPath() + "/baihat");
             return;
         }
