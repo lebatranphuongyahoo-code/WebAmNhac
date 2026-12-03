@@ -10,8 +10,9 @@ public class NgheSiSearchDAO {
     public List<NgheSi> searchNgheSi(String keyword) throws SQLException {
         List<NgheSi> out = new ArrayList<>();
         try (Connection c = DBConnect.getConnection();
-             PreparedStatement p = c.prepareStatement("SELECT id,ten_nghesi,quoc_gia,tieu_su,anh FROM nghesi WHERE ten_nghesi LIKE ? ORDER BY ten_nghesi")) {
-            p.setString(1, "%" + keyword + "%");
+             PreparedStatement p = c.prepareStatement("SELECT id,ten_nghesi,quoc_gia,tieu_su,anh FROM nghesi WHERE ten_nghesi LIKE ? ESCAPE '!' ORDER BY ten_nghesi")) {
+            String q = "%" + keyword.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%";
+            p.setString(1, q);
             try (ResultSet r = p.executeQuery()) {
                 while (r.next()) {
                     NgheSi n = new NgheSi();

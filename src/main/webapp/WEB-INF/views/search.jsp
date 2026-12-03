@@ -1,8 +1,9 @@
 <%@ page contentType="text/html;charset=UTF-8" pageEncoding="UTF-8" %>
-<% request.setAttribute("pageTitle","Tìm kiếm"); %>
+<% request.setAttribute("pageTitle", "Tìm kiếm"); %>
 <%@ taglib prefix="c" uri="jakarta.tags.core" %>
 <%@ taglib prefix="fn" uri="jakarta.tags.functions" %>
 <%@ include file="/WEB-INF/views/common/header.jspf" %>
+
 <c:if test="${not empty error}"><p class="alert alert-error" role="alert"><c:out value="${error}"/></p></c:if>
 <div class="section-header"><div><h1>Kết quả tìm kiếm</h1><p class="muted">Từ khóa: <strong><c:out value="${q}"/></strong></p></div></div>
 <c:if test="${empty baiHats and empty ngheSis}"><p class="empty-state">Không tìm thấy kết quả phù hợp. Hãy thử từ khóa khác.</p></c:if>
@@ -34,4 +35,5 @@
     </div>
   </section>
 </c:if>
+
 <%@ include file="/WEB-INF/views/common/footer.jspf" %>

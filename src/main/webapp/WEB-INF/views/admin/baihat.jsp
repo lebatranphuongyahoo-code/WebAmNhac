@@ -10,9 +10,10 @@
   <a class="btn" href="${pageContext.request.contextPath}/admin/baihat/form">Thêm bài hát</a>
 </div>
 <c:if test="${not empty param.msg}"><p class="alert alert-success" role="status"><c:out value="${param.msg}"/></p></c:if>
+<c:if test="${not empty data}"><p class="muted">Tổng cộng ${data.total} bài hát</p></c:if>
 <form class="filter-bar" method="get" action="${pageContext.request.contextPath}/admin/baihat" role="search">
   <label for="song-search">Tìm bài hát</label>
-  <input id="song-search" type="search" name="q" value="${fn:escapeXml(q)}" placeholder="Tên bài hát hoặc nghệ sĩ">
+  <input id="song-search" type="search" name="q" value="${fn:escapeXml(q)}" placeholder="Tên bài hát, nghệ sĩ hoặc thể loại">
   <button class="btn" type="submit">Tìm</button>
 </form>
 <c:choose>
@@ -20,12 +21,14 @@
   <c:otherwise>
     <div class="table-wrap">
       <table>
-        <thead><tr><th>Bài hát</th><th>Nghệ sĩ</th><th>Thao tác</th></tr></thead>
+        <thead><tr><th>Bài hát</th><th>Nghệ sĩ</th><th>Thể loại</th><th>Lượt nghe</th><th>Thao tác</th></tr></thead>
         <tbody>
           <c:forEach var="b" items="${items}">
             <tr>
               <td><c:out value="${b.tenBaiHat}"/></td>
               <td><c:out value="${b.tenNgheSi}"/></td>
+              <td><c:out value="${b.tenTheLoai}"/></td>
+              <td><c:out value="${b.luotNghe}"/></td>
               <td>
                 <div class="table-actions">
                   <a class="btn btn-secondary btn-sm" href="${pageContext.request.contextPath}/admin/baihat/form?id=${b.id}">Sửa</a>
@@ -42,5 +45,12 @@
     </div>
   </c:otherwise>
 </c:choose>
+<c:if test="${not empty data and data.totalPages > 1}">
+  <nav class="pagination" aria-label="Phân trang">
+    <c:if test="${data.page > 1}"><a class="page-link" href="${pageContext.request.contextPath}/admin/baihat?page=${data.page - 1}">Trước</a></c:if>
+    <c:forEach begin="1" end="${data.totalPages}" var="p"><a class="page-link ${p == data.page ? 'active' : ''}" href="${pageContext.request.contextPath}/admin/baihat?page=${p}" aria-current="${p == data.page ? 'page' : 'false'}">${p}</a></c:forEach>
+    <c:if test="${data.page < data.totalPages}"><a class="page-link" href="${pageContext.request.contextPath}/admin/baihat?page=${data.page + 1}">Sau</a></c:if>
+  </nav>
+</c:if>
 
 <%@ include file="/WEB-INF/views/common/footer.jspf" %>

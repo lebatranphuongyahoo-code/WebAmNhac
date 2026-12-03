@@ -19,10 +19,15 @@ public class BaiHatBO {
     }
 
     public Page list(int page, int size, Integer genre) throws Exception {
-        int total = dao.count(genre);
+        return list(page, size, genre, null);
+    }
+
+    /** Loc dong thoi theo the loai VA nghe si (trong so hai cai deu duoc phep null). */
+    public Page list(int page, int size, Integer genre, Integer nghesi) throws Exception {
+        int total = dao.count(genre, nghesi);
         int pages = Math.max(1, (total + size - 1) / size);
         int p = Math.max(1, Math.min(page, pages));
-        return new Page(dao.list(p, size, genre), p, pages, total);
+        return new Page(dao.list(p, size, genre, nghesi), p, pages, total);
     }
 
     public BaiHat findDetail(int id) throws Exception {
